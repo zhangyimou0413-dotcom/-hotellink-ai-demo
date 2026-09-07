@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>携程酒店供应商管理后台 · Demo</title>
+<title>HotelLink AI · 酒店运营智能工作台</title>
 <style>
 :root{--primary:#2563eb;--primary-dark:#1e40af;--bg:#f3f6fb;--border:#e6ebf3;--text:#1f2937;--muted:#6b7280;--orange:#f59e0b;--green:#10b981;--red:#ef4444}
 *{box-sizing:border-box}
@@ -399,8 +399,9 @@ body{-webkit-tap-highlight-color:transparent}
 <!-- ===== 登录页 ===== -->
 <div class="login-overlay" id="loginOverlay">
   <div class="login-card">
-    <div class="login-logo">✈ 携程商旅</div>
-    <div class="login-sub">酒店供应商管理后台 · 登录</div>
+    <div class="login-logo">✦ HotelLink AI</div>
+    <div class="login-sub">酒店运营智能工作台 · 登录</div>
+    <div style="margin:8px 0 14px;color:#94a3b8;font-size:11px;line-height:1.5;text-align:center">本产品为个人作品集演示项目，酒店、订单、员工及第三方渠道数据均为虚构。</div>
     <div class="login-error" id="loginError">⚠ <span id="loginErrorText"></span></div>
     <form id="loginForm">
       <div class="mb-3"><label class="form-label">账号</label><input id="loginUser" class="form-control" placeholder="请输入账号" autocomplete="username"></div>
@@ -415,7 +416,7 @@ body{-webkit-tap-highlight-color:transparent}
 <div class="app">
   <!-- ===== 左侧边栏 ===== -->
   <aside class="sidebar">
-    <div class="brand"><div class="logo">✈ 携程商旅</div><div class="brand-sub">酒店供应商管理后台</div></div>
+    <div class="brand"><div class="logo">✦ HotelLink AI</div><div class="brand-sub">酒店运营智能工作台</div></div>
     <nav>
       <div class="nav-item active" data-action="nav" data-section="dashboard">🏠 工作台</div>
       <div class="nav-item" data-action="nav" data-section="orders">📋 订单管理</div>
@@ -679,7 +680,7 @@ body{-webkit-tap-highlight-color:transparent}
 <noscript><div style="position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;font-size:16px">请启用 JavaScript 以运行本演示系统</div></noscript>
 <script>
 'use strict';
-/* 携程酒店供应商管理后台 Demo v3 —— 零 CDN、零内联 onclick、事件委托 */
+/* HotelLink AI 酒店运营智能工作台 Demo v3 —— 零 CDN、零内联 onclick、事件委托 */
 function $(s){ return document.querySelector(s); }
 function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
 function parseDate(s){ var p=s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
@@ -810,13 +811,13 @@ function initInventory(){
   var base=new Date(state.calMonth.y, state.calMonth.m, 1);
   for(var k=-1;k<=2;k++) ensureMonth(base.getFullYear(), base.getMonth()+k);
   state.orders.forEach(function(o){
-    if(o.status==='已取消') return;
-    var active=(o.status==='已确认'||o.status==='已入住');
+    if(o.status==='已取消'||o.status==='已拒绝'||o.status==='已离店'||o.status==='到店无房异常') return;
+    var active=(o.status==='已确认');
     eachNight(o, function(date){
       var key=date+'_'+o.roomTypeId;
       if(state.inventory[key] && active) state.inventory[key].booked += o.qty;
     });
-    if(o.status==='已入住'||o.status==='已离店'){
+    if(o.status==='已入住'){
       var key=o.checkIn+'_'+o.roomTypeId;
       if(state.inventory[key]) state.inventory[key].checkedIn += o.qty;
     }
@@ -908,7 +909,7 @@ function initNotifications(){
   );
 }
 
-var ST_BADGE={'待确认':'st-pending','已确认':'st-confirmed','已入住':'st-checkedin','已离店':'st-checkedout','已取消':'st-cancelled'};
+var ST_BADGE={'待确认':'st-pending','已确认':'st-confirmed','已入住':'st-checkedin','已离店':'st-checkedout','已取消':'st-cancelled','已拒绝':'st-cancelled','到店无房异常':'st-cancelled'};
 function statusBadge(st){ return '<span class="badge-status '+ST_BADGE[st]+'">'+st+'</span>'; }
 function contractBadge(st){ var m={'正常':'st-checkedin','即将到期':'st-pending','已过期':'st-cancelled'}; return '<span class="badge-status '+m[st]+'">'+st+'</span>'; }
 
@@ -1176,7 +1177,12 @@ function renderRateTable(){
 }
 function saveRateTable(){
   if(!hasPerm('房态房价','edit')){ toast('当前角色无权限修改房价',true); return; }
-  $$('.rate-input').forEach(function(inp){ state.contractRates[inp.getAttribute('data-c')][inp.getAttribute('data-rt')]=+inp.value||0; });
+  $$('.rate-input').forEach(function(inp){
+    var cid=inp.getAttribute('data-c'), rid=inp.getAttribute('data-rt');
+    var before=state.contractRates[cid][rid], after=+inp.value||0;
+    state.contractRates[cid][rid]=after;
+    if(before!==after) appendAudit(null,'房态房价',cid+' · '+rid,'修改协议价',money(before),money(after));
+  });
   toast('协议价已保存，将影响后续订单报价');
 }
 
@@ -1377,7 +1383,16 @@ function kpiCard(lbl, val, sub, color){
 }
 
 function renderContracts(){
-  var months=['1月','2月','3月','4月','5月','6月','7月','8月'], rates=[62,70,68,75,80,78,85,82];
+  var now=new Date(), months=[], rates=[];
+  for(var mi=7;mi>=0;mi--){
+    var md=new Date(now.getFullYear(),now.getMonth()-mi,1), my=md.getFullYear(), mm=md.getMonth();
+    months.push((mm+1)+'月');
+    var actual=state.orders.filter(function(o){var d=parseDate(o.checkIn);return o.status!=='已取消'&&o.status!=='已拒绝'&&d.getFullYear()===my&&d.getMonth()===mm;})
+      .reduce(function(s,o){return s+nights(o)*o.qty;},0);
+    var target=state.contracts.filter(function(c){return c.start<=fmtDate(new Date(my,mm+1,0))&&c.end>=fmtDate(new Date(my,mm,1));})
+      .reduce(function(s,c){return s+c.monthlyTarget;},0);
+    rates.push(target?Math.round(actual/target*100):0);
+  }
   var avg=Math.round(rates.reduce(function(a,b){return a+b;},0)/rates.length);
   $('#contractBoard').innerHTML='<div class="small text-muted mb-1">2026 年度协议订单达成率（%）</div>'+
     '<div style="display:flex;gap:6px;align-items:center;height:110px;margin-bottom:12px">'+
@@ -1428,7 +1443,7 @@ function buildInsights(){
         why: '企业客户预订主要集中在周'+(wdPct>50?'二至周':'')+'四（工作日占比 '+wdPct+'%）。',
         advice: top.diff>0 ? '建议适当增加工作日企业协议库存，并评估是否需要调高工作日协议价。' : '建议复盘该房型近期合作情况，必要时调整库存配额或价格策略。',
         actions: [
-          {label:'查看房态', action:'nav', section:'rooms'},
+          {label:'查看房态', action:'insight-view-room', room:(state.roomTypes.find(function(rt){return rt.name===top.k;})||{}).id},
           {label:'调整库存', action:'insight-open-day', date: fmtDate(new Date(year, month, Math.min(15, 28)))}
         ]
       });
@@ -1522,7 +1537,7 @@ function renderInsights(){
   var priorityLabel={info:'信息',warn:'关注',anomaly:'异常'};
   host.innerHTML=list.map(function(i){
     var actions=(i.actions||[]).map(function(a){
-      return '<button class="btn btn-outline btn-sm" data-action="'+a.action+'" '+(a.section?'data-section="'+a.section+'"':'')+' '+(a.company?'data-company="'+a.company+'"':'')+' '+(a.date?'data-date="'+a.date+'"':'')+'>'+a.label+'</button>';
+      return '<button class="btn btn-outline btn-sm" data-action="'+a.action+'" '+(a.section?'data-section="'+a.section+'"':'')+' '+(a.company?'data-company="'+a.company+'"':'')+' '+(a.date?'data-date="'+a.date+'"':'')+' '+(a.room?'data-room="'+a.room+'"':'')+'>'+a.label+'</button>';
     }).join('');
     return '<div class="insight-card priority-'+i.priority+'">'+
       '<div class="ic">'+i.icon+'</div>'+
@@ -1538,15 +1553,16 @@ function renderInsights(){
 }
 
 function renderAnalytics(){
-  var month=new Date().getMonth();
-  var monthOrders=state.orders.filter(function(o){return o.status!=='已取消' && parseDate(o.checkIn).getMonth()===month;});
+  var now=new Date(), month=now.getMonth(), year=now.getFullYear();
+  var monthOrders=state.orders.filter(function(o){var d=parseDate(o.checkIn);return o.status!=='已取消' && o.status!=='已拒绝' && d.getMonth()===month && d.getFullYear()===year;});
   var labels=[], revData=[];
   var base=new Date(new Date().getFullYear(), month-7, 1);
   for(var k=0;k<8;k++){
     var d=new Date(base.getFullYear(), base.getMonth()+k, 1);
     labels.push((d.getMonth()+1)+'月');
-    if(k===7){ revData.push(Math.round(monthOrders.reduce(function(s,o){return s+o.total;},0))); }
-    else { revData.push([120,150,138,175,190,168,210][k]*1000); }
+    var rev=state.orders.filter(function(o){var od=parseDate(o.checkIn);return o.status!=='已取消'&&o.status!=='已拒绝'&&od.getFullYear()===d.getFullYear()&&od.getMonth()===d.getMonth();})
+      .reduce(function(s,o){return s+o.total;},0);
+    revData.push(Math.round(rev));
   }
   var maxRev=Math.max.apply(null, revData)||1;
   $('#chartRevenue').innerHTML='<div class="bar-row">'+labels.map(function(lb,i){
@@ -1583,7 +1599,7 @@ function renderSettings(){
   $('#sIntro').value=state.hotel.intro;
   $('#sUser').innerHTML='<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">'+
     '<div class="avatar" style="width:52px;height:52px;font-size:22px">'+state.hotel.user.name[0]+'</div>'+
-    '<div><div class="fs-5 fw-bold">'+state.hotel.user.name+'</div><div class="text-muted small">'+state.hotel.user.role+' · 携程商旅供应商后台</div></div></div>'+
+    '<div><div class="fs-5 fw-bold">'+state.hotel.user.name+'</div><div class="text-muted small">'+state.hotel.user.role+' · HotelLink AI运营工作台</div></div></div>'+ 
     '<div class="row" style="gap:12px">'+
     '<div style="flex:1"><label class="form-label">账号</label><input class="form-control" value="manager@xinghai-hotel.com" disabled></div>'+
     '<div style="flex:1"><label class="form-label">所属酒店</label><input class="form-control" value="'+state.hotel.name+'" disabled></div>'+
@@ -1650,7 +1666,7 @@ function confirmOrder(id, opts){
   state.notifications=state.notifications.filter(function(n){return !(n.type==='order' && n.desc.indexOf(o.companyName)!==-1 && n.desc.indexOf(o.checkIn)!==-1);});
   o.status='已确认';
   o.ops.push({time: nowStr(), actor: state.hotel.user.name, action:'确认订单'});
-  logOp('确认订单 '+o.id);
+  logOp('确认订单 '+o.id, prevStatus, '已确认');
   toastWithUndo('订单已确认 · '+o.companyName+' '+o.qty+' 间 '+o.roomTypeName+'，可在 8 秒内撤销', function(){
     o.status=prevStatus;
     o.ops.pop();
@@ -1659,7 +1675,7 @@ function confirmOrder(id, opts){
       if(inv){ inv.booked=p.booked; inv.checkedIn=p.checkedIn; }
     });
     state.notifications=removedNotifs.concat(state.notifications);
-    logOp('撤销：确认订单 '+o.id);
+    logOp('撤销：确认订单 '+o.id, '已确认', prevStatus);
     rerenderAll();
   }, 8000);
   rerenderAll();
@@ -1674,13 +1690,13 @@ function rejectOrder(id, opts){
   eachNight(o, function(date){
     var inv=state.inventory[date+'_'+o.roomTypeId];
     prevInv.push({date:date, booked:inv?inv.booked:0, checkedIn:inv?inv.checkedIn:0});
-    if(inv && inv.booked>0) inv.booked=Math.max(0, inv.booked-o.qty);
+    // 待确认订单不占正式库存，拒绝时不应扣减其他订单的已订库存。
   });
   var removedNotifs=state.notifications.filter(function(n){return n.type==='order' && n.desc.indexOf(o.companyName)!==-1 && n.desc.indexOf(o.checkIn)!==-1;});
   state.notifications=state.notifications.filter(function(n){return !(n.type==='order' && n.desc.indexOf(o.companyName)!==-1 && n.desc.indexOf(o.checkIn)!==-1);});
   o.status='已拒绝';
   o.ops.push({time: nowStr(), actor: state.hotel.user.name, action:'拒绝订单'});
-  logOp('拒绝订单 '+o.id);
+  logOp('拒绝订单 '+o.id, prevStatus, '已拒绝');
   toastWithUndo('订单已拒绝 · '+o.companyName+' '+o.qty+' 间 '+o.roomTypeName+'，可在 8 秒内撤销', function(){
     o.status=prevStatus;
     o.ops.pop();
@@ -1689,7 +1705,7 @@ function rejectOrder(id, opts){
       if(inv){ inv.booked=p.booked; inv.checkedIn=p.checkedIn; }
     });
     state.notifications=removedNotifs.concat(state.notifications);
-    logOp('撤销：拒绝订单 '+o.id);
+    logOp('撤销：拒绝订单 '+o.id, '已拒绝', prevStatus);
     rerenderAll();
   }, 8000);
   rerenderAll();
@@ -1705,13 +1721,13 @@ function checkoutOrder(id, opts){
   if(inv && inv.checkedIn>0) inv.checkedIn=Math.max(0, inv.checkedIn-o.qty);
   o.status='已离店';
   o.ops.push({time: nowStr(), actor: state.hotel.user.name, action:'办理离店'});
-  logOp('办理离店 '+o.id);
+  logOp('办理离店 '+o.id, prevStatus, '已离店');
   toastWithUndo('已办理离店 · '+o.companyName+' '+o.qty+' 间 '+o.roomTypeName+'，可在 8 秒内撤销', function(){
     o.status=prevStatus;
     o.ops.pop();
     var inv2=state.inventory[o.checkIn+'_'+o.roomTypeId];
     if(inv2) inv2.checkedIn=prevCheckedIn;
-    logOp('撤销：办理离店 '+o.id);
+    logOp('撤销：办理离店 '+o.id, '已离店', prevStatus);
     rerenderAll();
   }, 8000);
   rerenderAll();
@@ -1729,12 +1745,16 @@ function checkinOrder(id, opts){
     var inv=state.inventory[date+'_'+o.roomTypeId];
     prevInv.push({date:date, booked:inv?inv.booked:0, checkedIn:inv?inv.checkedIn:0});
   });
+  eachNight(o, function(date){
+    var inv=state.inventory[date+'_'+o.roomTypeId];
+    if(inv) inv.booked=Math.max(0,inv.booked-o.qty);
+  });
   var key=o.checkIn+'_'+o.roomTypeId;
   var inv=state.inventory[key];
   if(inv) inv.checkedIn+=o.qty;
   o.status='已入住';
   o.ops.push({time: nowStr(), actor: state.hotel.user.name, action:'办理入住'});
-  logOp('办理入住 '+o.id);
+  logOp('办理入住 '+o.id, prevStatus, '已入住');
   toastWithUndo('入住办理成功 · '+o.companyName+' '+o.qty+' 间 '+o.roomTypeName+'，可在 8 秒内撤销', function(){
     o.status=prevStatus;
     o.ops.pop();
@@ -1742,7 +1762,7 @@ function checkinOrder(id, opts){
       var inv2=state.inventory[p.date+'_'+o.roomTypeId];
       if(inv2){ inv2.booked=p.booked; inv2.checkedIn=p.checkedIn; }
     });
-    logOp('撤销：办理入住 '+o.id);
+    logOp('撤销：办理入住 '+o.id, '已入住', prevStatus);
     rerenderAll();
   }, 8000);
   rerenderAll();
@@ -1763,7 +1783,7 @@ function cancelOrder(id, opts){
   state.notifications=state.notifications.filter(function(n){return !(n.type==='order' && n.desc.indexOf(o.companyName)!==-1 && n.desc.indexOf(o.checkIn)!==-1);});
   o.status='已取消';
   o.ops.push({time: nowStr(), actor: state.hotel.user.name, action:'取消订单'});
-  logOp('取消订单 '+o.id);
+  logOp('取消订单 '+o.id, prevStatus, '已取消');
   toastWithUndo('订单已取消 · '+o.companyName+' '+o.qty+' 间 '+o.roomTypeName+'，可在 8 秒内撤销', function(){
     o.status=prevStatus;
     o.ops.pop();
@@ -1772,7 +1792,7 @@ function cancelOrder(id, opts){
       if(inv){ inv.booked=p.booked; inv.checkedIn=p.checkedIn; }
     });
     state.notifications=removedNotifs.concat(state.notifications);
-    logOp('撤销：取消订单 '+o.id);
+    logOp('撤销：取消订单 '+o.id, '已取消', prevStatus);
     rerenderAll();
   }, 8000);
   rerenderAll();
@@ -1792,7 +1812,7 @@ function markNoRoom(id, opts){
   o.status='到店无房异常';
   o.ops.push({time: nowStr(), actor: state.hotel.user.name, action:'标记到店无房异常'});
   state.notifications.unshift({id:'N'+Date.now()+Math.random().toString(36).slice(2,5), type:'order', read:false, time:'刚刚', title:'到店无房异常：'+o.companyName, desc:o.roomTypeName+' × '+o.qty+'，订单 '+o.id+' 已异常标记'});
-  logOp('标记异常 '+o.id);
+  logOp('标记异常 '+o.id, prevStatus, '到店无房异常');
   toastWithUndo('订单已标记为【到店无房异常】· '+o.companyName+'，可在 8 秒内撤销', function(){
     o.status=prevStatus;
     o.ops.pop();
@@ -1801,7 +1821,7 @@ function markNoRoom(id, opts){
       if(inv){ inv.booked=p.booked; inv.checkedIn=p.checkedIn; }
     });
     state.notifications.shift();
-    logOp('撤销：标记异常 '+o.id);
+    logOp('撤销：标记异常 '+o.id, '到店无房异常', prevStatus);
     rerenderAll();
   }, 8000);
   rerenderAll();
@@ -1840,7 +1860,7 @@ function bulk(ids, action){
     pend.forEach(function(o){ eachNight(o, function(d){ var inv=state.inventory[d+'_'+o.roomTypeId]; if(inv) inv.booked+=o.qty; }); });
     var removedIds = snaps.reduce(function(arr,s){ return arr.concat(s.remNotifs.map(function(n){return n.id;})); }, []);
     state.notifications = state.notifications.filter(function(n){ return removedIds.indexOf(n.id)===-1; });
-    pend.forEach(function(o){ o.status='已确认'; logOp('批量确认 '+o.id); });
+    pend.forEach(function(o){ o.status='已确认'; logOp('批量确认 '+o.id,'待确认','已确认'); });
     toastWithUndo('已批量确认 '+pend.length+' 个预订，可在 8 秒内撤销', function(){
       snaps.forEach(function(s){
         s.o.status='待确认';
@@ -1854,11 +1874,11 @@ function bulk(ids, action){
   } else if(action==='reject'){
     var pend = targets.filter(function(o){ return o.status==='待确认'; });
     if(!pend.length){ toast('所选订单中没有可拒绝的【待确认】订单', true); return; }
-    if(!window.confirm('确定批量拒绝 '+pend.length+' 个订单吗？\n\n点击「确定」后状态将变为【已取消】，8 秒内可在底部 Toast 中点「撤销」恢复。')) return;
+    if(!window.confirm('确定批量拒绝 '+pend.length+' 个订单吗？\n\n点击「确定」后状态将变为【已拒绝】，8 秒内可在底部 Toast 中点「撤销」恢复。')) return;
     var snaps = pend.map(function(o){ return { o:o, remNotifs: deepClone(notifsFor(o)) }; });
     var removedIds = snaps.reduce(function(arr,s){ return arr.concat(s.remNotifs.map(function(n){return n.id;})); }, []);
     state.notifications = state.notifications.filter(function(n){ return removedIds.indexOf(n.id)===-1; });
-    pend.forEach(function(o){ o.status='已取消'; logOp('批量拒绝 '+o.id); });
+    pend.forEach(function(o){ o.status='已拒绝'; logOp('批量拒绝 '+o.id,'待确认','已拒绝'); });
     toastWithUndo('已批量拒绝 '+pend.length+' 个订单，可在 8 秒内撤销', function(){
       snaps.forEach(function(s){ s.o.status='待确认'; state.notifications = s.remNotifs.concat(state.notifications); });
       logOp('撤销：批量拒绝 '+pend.length+' 个订单');
@@ -1869,7 +1889,7 @@ function bulk(ids, action){
     var ins = targets.filter(function(o){ return o.status==='已入住'; });
     if(!ins.length){ toast('所选订单中没有可办理离店的【已入住】订单', true); return; }
     var snaps = ins.map(function(o){ var inv=state.inventory[o.checkIn+'_'+o.roomTypeId]; return { o:o, prevCheckedIn: inv?inv.checkedIn:0 }; });
-    ins.forEach(function(o){ var inv=state.inventory[o.checkIn+'_'+o.roomTypeId]; if(inv && inv.checkedIn>0) inv.checkedIn = Math.max(0, inv.checkedIn - o.qty); o.status='已离店'; logOp('批量离店 '+o.id); });
+    ins.forEach(function(o){ var inv=state.inventory[o.checkIn+'_'+o.roomTypeId]; if(inv && inv.checkedIn>0) inv.checkedIn = Math.max(0, inv.checkedIn - o.qty); o.status='已离店'; logOp('批量离店 '+o.id,'已入住','已离店'); });
     toastWithUndo('已批量办理 '+ins.length+' 个订单离店，可在 8 秒内撤销', function(){
       snaps.forEach(function(s){ s.o.status='已入住'; var inv=state.inventory[s.o.checkIn+'_'+s.o.roomTypeId]; if(inv) inv.checkedIn=s.prevCheckedIn; });
       logOp('撤销：批量离店 '+ins.length+' 个订单');
@@ -1962,7 +1982,7 @@ function renderDayRows(){
       var c = healthStore.classify(dayModalDate, rt.id);
       var statusCell = '<span class="cal-mini-pill" style="background:'+c.dot+'1a;color:'+c.dot+';border:1px solid '+c.dot+'55">'+c.label+'</span>';
       return '<tr><td>'+rt.name+'</td><td class="text-muted">'+inv.booked+' / '+inv.checkedIn+'</td>'+
-        '<td><input class="form-control day-total" data-rt="'+rt.id+'" type="number" value="'+inv.total+'" style="width:80px"></td>'+
+        '<td><input class="form-control day-total" data-rt="'+rt.id+'" type="number" min="0" value="'+Math.max(0,inv.total-inv.booked-inv.checkedIn)+'" style="width:80px"></td>'+
         '<td>'+statusCell+'</td>'+
         '<td><input class="form-control day-rate" data-rt="'+rt.id+'" type="number" value="'+state.contractRates[cid][rt.id]+'" style="width:90px"></td></tr>';
     }).join('')+'</tbody>';
@@ -1970,8 +1990,19 @@ function renderDayRows(){
 function saveDay(){
   if(!hasPerm('房态房价','edit')){ toast('当前角色无权限调整库存与房价',true); return; }
   var cid=$('#dayCompany').value;
-  $$('.day-total').forEach(function(inp){ var inv=state.inventory[dayModalDate+'_'+inp.getAttribute('data-rt')]; if(inv) inv.total=+inp.value||inv.total; });
-  $$('.day-rate').forEach(function(inp){ state.contractRates[cid][inp.getAttribute('data-rt')]=+inp.value||0; });
+  $$('.day-total').forEach(function(inp){
+    var rid=inp.getAttribute('data-rt'), inv=state.inventory[dayModalDate+'_'+rid];
+    if(inv){
+      var before=Math.max(0,inv.total-inv.booked-inv.checkedIn), desired=Math.max(0,+inp.value||0);
+      inv.total=desired+inv.booked+inv.checkedIn;
+      if(before!==desired) appendAudit(null,'房态房价',dayModalDate+' · '+rid,'调整可售房数',before,desired);
+    }
+  });
+  $$('.day-rate').forEach(function(inp){
+    var rid=inp.getAttribute('data-rt'), before=state.contractRates[cid][rid], after=+inp.value||0;
+    state.contractRates[cid][rid]=after;
+    if(before!==after) appendAudit(null,'房态房价',cid+' · '+rid,'修改协议价',money(before),money(after));
+  });
   var c=state.companies.find(function(x){return x.id===cid;});
   toast('已更新 '+dayModalDate+' 的房态与「'+(c?c.name:'')+'」协议价');
   hideModal('modal-day');
@@ -2022,10 +2053,15 @@ function buildTodayTodos(){
       if(cc.level==='over' || cc.level==='soldout') return rt.name;
       return null;
     }).filter(Boolean).join('、');
+    var riskDetails=state.roomTypes.map(function(rt){
+      var rc=healthStore.classify(first,rt.id);
+      if(rc.level!=='over' && rc.level!=='soldout') return null;
+      return rt.name+'（总'+rc.total+'、已订'+rc.booked+'、入住'+rc.checkedIn+'、可售'+rc.available+'）';
+    }).filter(Boolean).join('；');
     p1.push({
       tier:'p1', icon:'🚨',
       title:'1项经营风险',
-      desc:first+' '+rtNames+' 存在'+(c.level==='over'?'超售风险':'售罄风险')+'（总 '+c.total+' · 已订 '+c.booked+' · 入住 '+c.checkedIn+' · 可售 '+c.available+'）',
+      desc:first+' '+riskDetails+'，存在'+(c.level==='over'?'超售风险':'售罄风险')+'，请优先处理对应房型。',
       cta:'立即处理', ctaSec:'rooms'
     });
   }
@@ -2154,7 +2190,10 @@ function openRenew(id){
 }
 function doRenew(){
   var c=state.contracts.find(function(x){return x.id===renewId;});
-  if(c){ c.end=fmtDate(addDays(parseDate(c.end),365)); c.status='正常'; }
+  if(!c) return;
+  var before=c.end;
+  c.end=fmtDate(addDays(parseDate(c.end),365)); c.status='正常';
+  appendAudit(null,'协议合同',c.id+' · '+c.companyName,'协议续约',before,c.end);
   toast('协议 '+c.id+' 续约成功，有效期延长至 '+c.end);
   hideModal('modal-renew');
   rerenderAll();
@@ -2179,11 +2218,13 @@ function openBill(){
 }
 
 function saveHotel(){
+  var before=state.hotel.name;
   state.hotel.name=$('#sName').value.trim()||state.hotel.name;
   state.hotel.address=$('#sAddress').value.trim();
   state.hotel.phone=$('#sPhone').value.trim();
   state.hotel.intro=$('#sIntro').value.trim();
   renderTop(); renderDashboard();
+  if(before!==state.hotel.name) appendAudit(null,'系统设置','酒店基本信息','修改酒店名称',before,state.hotel.name);
   toast('酒店基本信息已保存');
 }
 function savePwd(){
@@ -2214,9 +2255,13 @@ function saveRoomTypes(){
 }
 function delRoomType(id){
   var rt=state.roomTypes.find(function(x){return x.id===id;}); if(!rt) return;
+  var related=state.orders.filter(function(o){return o.roomTypeId===id;});
+  if(related.length){ toast('该房型关联 '+related.length+' 笔历史或进行中订单，不能直接删除；可先停用或完成数据迁移。',true); return; }
   if(!confirm('确定删除房型「'+rt.name+'」吗？')) return;
   state.roomTypes=state.roomTypes.filter(function(x){return x.id!==id;});
   state.companies.forEach(function(c){ delete state.contractRates[c.id][id]; });
+  Object.keys(state.inventory).forEach(function(k){ if(k.slice(-(id.length+1))==='_'+id) delete state.inventory[k]; });
+  appendAudit(null,'系统设置',id+' · '+rt.name,'删除房型',rt.name,'已删除');
   renderSettings(); renderCalendar();
   toast('已删除房型「'+rt.name+'」');
 }
@@ -2498,7 +2543,9 @@ function logOp(text,before,after){
   var m=text.match(/^(确认订单|拒绝订单|办理入住|办理离店|取消订单|标记异常)/);
   var module=m?'订单管理':(text.indexOf('协议')>=0||text.indexOf('续约')>=0?'协议合同':(text.indexOf('房型')>=0||text.indexOf('协议价')>=0||text.indexOf('库存')>=0?'房态房价':'系统设置'));
   var cu=state.currentUser||{name:state.hotel.user.name,role:'酒店经理'};
-  appendAudit(cu.name,module,'—',text,before,after);
+  var orderMatch=text.match(/ORD\d+/);
+  var target=orderMatch?orderMatch[0]:'—';
+  appendAudit(cu.name,module,target,text,before,after);
 }
 
 function switchTab(tab){
@@ -2554,6 +2601,12 @@ function handleAction(action, el){
       break;
     }
     case 'insight-open-day': openDay(el.getAttribute('data-date')); break;
+    case 'insight-view-room':
+      state.calRoomType=el.getAttribute('data-room')||'ALL';
+      goto('rooms');
+      switchTab('calendar');
+      renderCalendar();
+      break;
     case 'toggle-notif': toggleNotif(); break;
     case 'apply-filter': renderOrders(); break;
     case 'reset-filter': $('#fDateFrom').value=''; $('#fDateTo').value=''; $('#fStatus').value=''; $('#fCompany').value=''; renderOrders(); break;

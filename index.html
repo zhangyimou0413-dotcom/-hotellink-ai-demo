@@ -13,7 +13,8 @@ body{margin:0;font-family:'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial
 .brand{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
 .brand .logo{font-size:17px;font-weight:700;color:#fff}
 .brand-sub{font-size:12px;color:#9db4d9;margin-top:3px}
-.sidebar nav{padding:12px 0;flex:1}
+.sidebar nav{padding:12px 0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#42608f transparent}
+.sidebar nav::-webkit-scrollbar{width:6px}.sidebar nav::-webkit-scrollbar-thumb{background:#42608f;border-radius:8px}
 .nav-item{color:#c7d5ef;padding:11px 22px;display:flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;border-left:3px solid transparent;cursor:pointer;user-select:none}
 .nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
 .nav-item.active{background:rgba(37,99,235,.28);color:#fff;border-left-color:#60a5fa}
@@ -393,6 +394,23 @@ body{-webkit-tap-highlight-color:transparent}
   .todo-card .btn{flex:1 1 100%}
   .todo-secondary .sm-card{flex:1 1 calc(50% - 5px)}
 }
+/* ===== PMS enhancement v4 ===== */
+.nav-group{padding:12px 22px 5px;color:#7891ba;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}.page-title h3{margin:0 0 4px;font-size:20px}.page-title p{margin:0;color:var(--muted);font-size:13px}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin-bottom:14px}.metric{padding:15px}.metric .num{font-size:25px;font-weight:750;margin-top:5px}.metric .trend{font-size:12px;color:var(--muted);margin-top:3px}
+.room-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.floor-tabs{display:flex;gap:6px}.floor-tab{padding:7px 13px;border-radius:7px;border:1px solid var(--border);background:#fff;cursor:pointer}.floor-tab.active{background:#1e40af;color:#fff;border-color:#1e40af}
+.room-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-left:auto}.legend-swatch{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+.room-grid{display:grid;grid-template-columns:repeat(5,minmax(155px,1fr));gap:12px}.room-card{border:1px solid var(--border);border-top:4px solid #94a3b8;border-radius:10px;background:#fff;padding:13px;cursor:pointer;transition:.15s;min-height:135px}.room-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,42,92,.1)}.room-card.available{border-top-color:#10b981}.room-card.occupied{border-top-color:#3b82f6}.room-card.cleaning{border-top-color:#f59e0b}.room-card.reserved{border-top-color:#fb923c}.room-card.maintenance{border-top-color:#ef4444}.room-no{font-size:19px;font-weight:750}.room-type{color:var(--muted);font-size:12px;margin:2px 0 9px}.room-meta{font-size:12px;line-height:1.7}.room-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.tag{font-size:10px;padding:2px 6px;border-radius:10px;background:#eff6ff;color:#1d4ed8}.source-tag{font-size:10px;padding:2px 6px;background:#f1f5f9;color:#64748b;border-radius:4px}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.dot-available{background:#10b981}.dot-occupied{background:#3b82f6}.dot-cleaning{background:#f59e0b}.dot-reserved{background:#fb923c}.dot-maintenance{background:#ef4444}
+.stepper{display:flex;margin-bottom:20px}.step{flex:1;text-align:center;color:#94a3b8;position:relative;font-size:12px}.step:before{content:attr(data-step);display:block;margin:0 auto 6px;width:27px;height:27px;line-height:27px;border-radius:50%;background:#e5e7eb;color:#64748b;position:relative;z-index:2}.step:after{content:"";position:absolute;top:13px;left:50%;width:100%;height:2px;background:#e5e7eb}.step:last-child:after{display:none}.step.active{color:#1d4ed8;font-weight:600}.step.active:before,.step.done:before{background:#2563eb;color:#fff}.step.done:after{background:#2563eb}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.info-box{border:1px solid var(--border);border-radius:8px;padding:11px;background:#f8fafc}.info-box .k{font-size:11px;color:var(--muted);margin-bottom:3px}.info-box .v{font-weight:600}.pref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pref-chip{border:1px solid var(--border);border-radius:7px;padding:8px 10px;font-size:12px;background:#fff}.pref-chip.on{border-color:#60a5fa;background:#eff6ff;color:#1d4ed8}
+.recommend-card{border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:9px;cursor:pointer}.recommend-card:hover,.recommend-card.selected{border-color:#2563eb;background:#eff6ff}.match{font-weight:700;color:#047857}
+.request-card{border:1px solid var(--border);border-left:4px solid #f59e0b;border-radius:9px;padding:13px;margin-bottom:10px;background:#fff}.request-card.danger{border-left-color:#ef4444}.request-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}.request-actions{display:flex;gap:6px;margin-top:10px}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kanban-col{background:#eef2f7;border-radius:10px;padding:10px;min-height:280px}.kanban-head{font-weight:650;margin-bottom:9px;display:flex;justify-content:space-between}.task-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.03)}.priority-high{color:#b91c1c}.priority-medium{color:#b45309}
+.member-level{display:inline-flex;align-items:center;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:650;background:#fef3c7;color:#92400e}.member-level.diamond{background:#ede9fe;color:#6d28d9}.member-level.silver{background:#f1f5f9;color:#475569}
+.drawer{display:none;position:fixed;right:0;top:0;width:430px;max-width:94vw;height:100vh;background:#fff;z-index:1500;box-shadow:-14px 0 40px rgba(15,23,42,.18);overflow:auto}.drawer.show{display:block}.drawer-head{padding:17px;border-bottom:1px solid var(--border);display:flex;align-items:center;font-weight:700;position:sticky;top:0;background:#fff;z-index:1}.drawer-body{padding:17px}.drawer-mask{display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:1400}.drawer-mask.show{display:block}
+@media(max-width:1050px){.room-grid{grid-template-columns:repeat(3,1fr)}.metric-grid{grid-template-columns:repeat(2,1fr)}.kanban{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.room-grid,.metric-grid,.kanban,.detail-grid,.pref-grid{grid-template-columns:1fr}.room-legend{margin-left:0}.page-title{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -418,11 +436,21 @@ body{-webkit-tap-highlight-color:transparent}
   <aside class="sidebar">
     <div class="brand"><div class="logo">✦ HotelLink AI</div><div class="brand-sub">酒店运营智能工作台</div></div>
     <nav>
+      <div class="nav-group">今日运营</div>
       <div class="nav-item active" data-action="nav" data-section="dashboard">🏠 工作台</div>
-      <div class="nav-item" data-action="nav" data-section="orders">📋 订单管理</div>
+      <div class="nav-item" data-action="nav" data-section="checkin">🪪 办理入住</div>
+      <div class="nav-group">预订与房态</div>
+      <div class="nav-item" data-action="nav" data-section="orders">📋 预订订单</div>
+      <div class="nav-item" data-action="nav" data-section="floorplan">🏨 楼层房态</div>
       <div class="nav-item" data-action="nav" data-section="rooms">🗓️ 房态房价</div>
+      <div class="nav-group">客户管理</div>
+      <div class="nav-item" data-action="nav" data-section="guests">👤 住客与会员</div>
       <div class="nav-item" data-action="nav" data-section="companies">🏢 企业客户</div>
       <div class="nav-item" data-action="nav" data-section="contracts">📄 协议合同</div>
+      <div class="nav-group">服务协作</div>
+      <div class="nav-item" data-action="nav" data-section="service">🛎️ 客房服务</div>
+      <div class="nav-item" data-action="nav" data-section="tasks">✅ 任务与异常</div>
+      <div class="nav-group">分析与配置</div>
       <div class="nav-item" data-action="nav" data-section="analytics">📈 数据洞察</div>
       <div class="nav-item" data-action="nav" data-section="settings">⚙️ 系统设置</div>
     </nav>
@@ -465,21 +493,77 @@ body{-webkit-tap-highlight-color:transparent}
         </div>
       </section>
 
+      <!-- PMS增强：办理入住 -->
+      <section id="sec-checkin" class="sec d-none">
+        <div class="page-title"><div><h3>办理入住</h3><p>查询订单、核验住客、匹配具体房间并完成入住</p></div><span class="source-tag">实时数据 · PMS / 会员系统 / 渠道订单</span></div>
+        <div class="metric-grid">
+          <div class="card metric"><div class="text-muted">今日待入住</div><div class="num">8</div><div class="trend">其中高卡会员 3 位</div></div>
+          <div class="card metric"><div class="text-muted">可立即入住</div><div class="num" style="color:#047857">12</div><div class="trend">已清扫且通过检查</div></div>
+          <div class="card metric"><div class="text-muted">提前入住申请</div><div class="num" style="color:#b45309">3</div><div class="trend">1 条等待客房部确认</div></div>
+          <div class="card metric"><div class="text-muted">分房冲突</div><div class="num" style="color:#b91c1c">1</div><div class="trend">801 延迟退房冲突</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">今日到店住客 <button class="btn btn-primary btn-sm ms-auto" data-action="start-checkin" data-guest="G001">＋ 新建入住</button></div>
+          <div class="card-body" style="padding:0;overflow:auto"><table><thead><tr><th>订单号</th><th>住客</th><th>来源</th><th>会员</th><th>预订房型</th><th>预计到店</th><th>偏好</th><th>分房状态</th><th>操作</th></tr></thead><tbody id="arrivalTbody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- PMS增强：楼层房态 -->
+      <section id="sec-floorplan" class="sec d-none">
+        <div class="page-title"><div><h3>楼层房态</h3><p>查看具体房号、住客、清扫进度与下一笔预订</p></div><button class="btn btn-outline" data-action="refresh-floor">↻ 刷新房态</button></div>
+        <div class="card"><div class="card-body">
+          <div class="room-toolbar">
+            <div class="floor-tabs" id="floorTabs"></div>
+            <select id="floorStatus" class="form-control" style="width:145px" data-change="floor-filter"><option value="">全部状态</option><option value="available">空闲已清扫</option><option value="occupied">已入住</option><option value="cleaning">待清扫</option><option value="reserved">即将入住</option><option value="maintenance">维修中</option></select>
+            <div class="room-legend"><span><i class="legend-swatch" style="background:#10b981"></i>空闲</span><span><i class="legend-swatch" style="background:#3b82f6"></i>入住</span><span><i class="legend-swatch" style="background:#f59e0b"></i>待清扫</span><span><i class="legend-swatch" style="background:#fb923c"></i>预留</span><span><i class="legend-swatch" style="background:#ef4444"></i>异常</span></div>
+          </div>
+          <div id="roomGrid" class="room-grid"></div>
+        </div></div>
+      </section>
+
+      <!-- PMS增强：住客与会员 -->
+      <section id="sec-guests" class="sec d-none">
+        <div class="page-title"><div><h3>住客与会员</h3><p>集中管理身份信息、历史入住偏好和可用会员权益</p></div><button class="btn btn-primary" data-action="guest-create">＋ 新增住客</button></div>
+        <div class="card"><div class="card-body">
+          <div class="filter-row"><input id="guestSearch" class="form-control" placeholder="搜索姓名 / 手机号 / 会员号" data-action="guest-search"><select id="guestLevel" class="form-control" style="width:150px" data-change="guest-filter"><option value="">全部等级</option><option>普通会员</option><option>银卡会员</option><option>金卡会员</option><option>钻石会员</option></select></div>
+          <table><thead><tr><th>住客</th><th>手机号</th><th>会员等级</th><th>历史入住</th><th>长期偏好</th><th>可用权益</th><th>最近入住</th><th>操作</th></tr></thead><tbody id="guestTbody"></tbody></table>
+        </div></div>
+      </section>
+
+      <!-- PMS增强：客房服务 -->
+      <section id="sec-service" class="sec d-none">
+        <div class="page-title"><div><h3>客房服务</h3><p>按住客与具体房号记录送物、叫醒、报修、客诉及处理结果</p></div><button class="btn btn-primary" data-action="service-create">＋ 新建服务请求</button></div>
+        <div class="metric-grid" id="serviceMetrics"></div>
+        <div class="card"><div class="card-head">服务请求中心 <span class="ms-auto small text-muted" id="serviceCount"></span></div><div class="card-body">
+          <div class="filter-row"><select id="serviceStatus" class="form-control" data-change="service-filter"><option value="">全部状态</option><option>待受理</option><option>处理中</option><option>待回访</option><option>已完成</option></select><select id="serviceType" class="form-control" data-change="service-filter"><option value="">全部类型</option><option>客房送物</option><option>叫醒服务</option><option>客诉处理</option><option>设施报修</option><option>行李服务</option></select><input id="serviceSearch" class="form-control" placeholder="搜索住客／房号／服务内容"></div>
+          <div style="overflow:auto"><table><thead><tr><th>服务单号</th><th>住客</th><th>房号</th><th>服务类型</th><th>需求内容</th><th>优先级</th><th>负责人</th><th>要求完成</th><th>状态</th><th>操作</th></tr></thead><tbody id="serviceTbody"></tbody></table></div>
+        </div></div>
+      </section>
+
+      <!-- PMS增强：任务与异常 -->
+      <section id="sec-tasks" class="sec d-none">
+        <div class="page-title"><div><h3>任务与异常</h3><p>联动前台、客房部与工程部，跟踪房间周转</p></div><button class="btn btn-primary" data-action="task-create">＋ 创建任务</button></div>
+        <div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn btn-primary btn-sm" data-action="task-tab" data-tab="kanban">任务看板</button><button class="btn btn-outline btn-sm" data-action="task-tab" data-tab="requests">入住与退房申请 <span class="badge-status st-pending">3</span></button></div>
+        <div id="taskKanban" class="kanban"></div>
+        <div id="requestList" class="d-none"></div>
+      </section>
+
       <!-- 模块2：订单管理 -->
       <section id="sec-orders" class="sec d-none">
         <div class="card">
-          <div class="card-head">📋 企业预订订单 <span class="ms-auto small text-muted" id="orderCount"></span></div>
+          <div class="card-head">📋 全渠道预订订单 <span class="ms-auto small text-muted" id="orderCount"></span></div>
           <div class="card-body">
             <div class="filter-row">
               <input type="date" id="fDateFrom" class="form-control">
               <span class="text-muted">至</span>
               <input type="date" id="fDateTo" class="form-control">
               <select id="fStatus" class="form-control"><option value="">全部状态</option><option>待确认</option><option>已确认</option><option>已入住</option><option>已离店</option><option>已取消</option></select>
-              <input id="fCompany" class="form-control" placeholder="搜索企业名称">
+              <select id="fOrderType" class="form-control"><option value="">全部订单类型</option><option>普通散客订单</option><option>会员订单</option><option>企业协议价订单</option></select>
+              <input id="fCompany" class="form-control" placeholder="搜索住客／客户名称">
               <button class="btn btn-primary" data-action="apply-filter">筛选</button>
               <button class="btn btn-outline" data-action="reset-filter">重置</button>
             </div>
-            <table><thead><tr><th style="width:36px"><input type="checkbox" class="head-check" id="headCheck" data-action="toggle-all" title="全选/取消全选"></th><th>订单编号</th><th>企业名称</th><th>入住日期</th><th>离店日期</th><th>房型</th><th>数量</th><th>协议价</th><th>总金额</th><th>状态</th><th>操作</th></tr></thead><tbody id="ordersTbody"></tbody></table>
+            <table><thead><tr><th style="width:36px"><input type="checkbox" class="head-check" id="headCheck" data-action="toggle-all" title="全选/取消全选"></th><th>订单编号</th><th>住客／客户</th><th>来源</th><th>订单类型</th><th>入住日期</th><th>离店日期</th><th>房型</th><th>预订房号</th><th>数量</th><th>价格</th><th>总金额</th><th>状态</th><th>操作</th></tr></thead><tbody id="ordersTbody"></tbody></table>
             <div id="ordersEmpty" class="text-center text-muted d-none" style="padding:24px">无符合条件的订单</div>
             <div id="bulkBar"><span>已选 <span class="bulk-count" id="bulkCount">0</span> 条</span><span class="bulk-sep"></span><button class="btn btn-success btn-sm" data-action="bulk-confirm">批量确认</button><button class="btn btn-danger btn-sm" data-action="bulk-reject">批量拒绝</button><button class="btn btn-primary btn-sm" data-action="bulk-checkout">批量离店</button><span class="bulk-sep"></span><button class="btn btn-outline btn-sm" data-action="bulk-clear">清除选择</button></div>
           </div>
@@ -675,6 +759,23 @@ body{-webkit-tap-highlight-color:transparent}
 
 <!-- ===== 弹窗：协议续约 ===== -->
 <div class="modal" id="modal-renew"><div class="modal-mask" data-action="close-modal" data-target="modal-renew"></div><div class="modal-box sm"><div class="modal-head">协议续约</div><div class="modal-body"><div id="renewInfo" class="lh-lg"></div></div><div class="modal-foot"><button class="btn btn-outline" data-action="close-modal" data-target="modal-renew">取消</button><button class="btn btn-primary" data-action="confirm-renew">确认续约</button></div></div></div>
+
+<!-- PMS增强：四步入住 -->
+<div class="modal" id="modal-checkin"><div class="modal-mask" data-action="close-modal" data-target="modal-checkin"></div><div class="modal-box" style="width:820px"><div class="modal-head">办理入住 <span id="checkinOrderNo" class="ms-auto small text-muted"></span></div><div class="modal-body"><div class="stepper"><div class="step active" data-step="1">查询订单</div><div class="step" data-step="2">核验住客</div><div class="step" data-step="3">匹配房间</div><div class="step" data-step="4">确认入住</div></div><div id="checkinBody"></div></div><div class="modal-foot"><button class="btn btn-outline" data-action="checkin-prev" id="checkinPrev">上一步</button><button class="btn btn-primary" data-action="checkin-next" id="checkinNext">下一步</button></div></div></div>
+
+<!-- PMS增强：通用任务弹窗 -->
+<div class="modal" id="modal-task"><div class="modal-mask" data-action="close-modal" data-target="modal-task"></div><div class="modal-box sm"><div class="modal-head">创建客房任务</div><div class="modal-body"><div class="mb-3"><label class="form-label">房号</label><input id="taskRoom" class="form-control" placeholder="例如 703"></div><div class="mb-3"><label class="form-label">任务类型</label><select id="taskType" class="form-control"><option>优先清扫</option><option>住客服务</option><option>设施维修</option><option>房间检查</option></select></div><div class="mb-3"><label class="form-label">任务内容</label><textarea id="taskDesc" class="form-control" rows="3" placeholder="请输入任务要求"></textarea></div><div class="row"><div style="flex:1"><label class="form-label">负责人</label><select id="taskOwner" class="form-control"><option>客房部 · 刘阿姨</option><option>客房部 · 陈师傅</option><option>工程部 · 赵工</option></select></div><div style="flex:1"><label class="form-label">优先级</label><select id="taskPriority" class="form-control"><option>高</option><option>中</option><option>低</option></select></div></div></div><div class="modal-foot"><button class="btn btn-outline" data-action="close-modal" data-target="modal-task">取消</button><button class="btn btn-primary" data-action="task-save">创建任务</button></div></div></div>
+
+<!-- PMS增强：新增住客 -->
+<div class="modal" id="modal-guest"><div class="modal-mask" data-action="close-modal" data-target="modal-guest"></div><div class="modal-box sm"><div class="modal-head">新增住客档案</div><div class="modal-body"><div class="row"><div style="flex:1"><label class="form-label">姓名</label><input id="newGuestName" class="form-control" placeholder="请输入姓名"></div><div style="flex:1"><label class="form-label">手机号</label><input id="newGuestPhone" class="form-control" placeholder="请输入手机号"></div></div><div class="mt-3"><label class="form-label">会员等级</label><select id="newGuestLevel" class="form-control"><option>普通会员</option><option>银卡会员</option><option>金卡会员</option><option>钻石会员</option></select></div><div class="mt-3"><label class="form-label">长期偏好</label><div class="pref-grid"><label class="pref-chip"><input type="checkbox" value="高楼层" class="new-pref"> 高楼层</label><label class="pref-chip"><input type="checkbox" value="无烟" class="new-pref"> 无烟</label><label class="pref-chip"><input type="checkbox" value="远离电梯" class="new-pref"> 远离电梯</label><label class="pref-chip"><input type="checkbox" value="安静" class="new-pref"> 安静</label><label class="pref-chip"><input type="checkbox" value="景观房" class="new-pref"> 景观房</label><label class="pref-chip"><input type="checkbox" value="双床" class="new-pref"> 双床</label></div></div></div><div class="modal-foot"><button class="btn btn-outline" data-action="close-modal" data-target="modal-guest">取消</button><button class="btn btn-primary" data-action="guest-save">保存住客</button></div></div></div>
+
+<!-- PMS增强：订单预分房 -->
+<div class="modal" id="modal-assign"><div class="modal-mask" data-action="close-modal" data-target="modal-assign"></div><div class="modal-box"><div class="modal-head">为订单分配具体房号 <span id="assignOrderNo" class="ms-auto small text-muted"></span></div><div class="modal-body"><div id="assignGuestInfo" class="alert info"></div><div class="small text-muted mb-2">仅展示符合房型且当前可分配的房间。预分房后，楼层房态将同步标记为“即将入住”。</div><div id="assignRoomList"></div></div><div class="modal-foot"><button class="btn btn-outline" data-action="close-modal" data-target="modal-assign">取消</button><button class="btn btn-primary" data-action="assign-save">确认分房</button></div></div></div>
+
+<!-- PMS增强：新建客房服务 -->
+<div class="modal" id="modal-service"><div class="modal-mask" data-action="close-modal" data-target="modal-service"></div><div class="modal-box sm"><div class="modal-head">新建客房服务请求</div><div class="modal-body"><div class="row"><div style="flex:1"><label class="form-label">房号</label><select id="serviceRoom" class="form-control"></select></div><div style="flex:1"><label class="form-label">住客</label><input id="serviceGuest" class="form-control" readonly></div></div><div class="mt-3"><label class="form-label">服务类型</label><select id="newServiceType" class="form-control"><option>客房送物</option><option>叫醒服务</option><option>客诉处理</option><option>设施报修</option><option>行李服务</option></select></div><div class="mt-3"><label class="form-label">需求内容</label><textarea id="newServiceDesc" class="form-control" rows="3" placeholder="例如：增加两个乳胶枕，并在20分钟内送达"></textarea></div><div class="row mt-3"><div style="flex:1"><label class="form-label">优先级</label><select id="newServicePriority" class="form-control"><option>普通</option><option>紧急</option><option>低</option></select></div><div style="flex:1"><label class="form-label">要求完成时间</label><input id="newServiceDue" class="form-control" placeholder="例如 20分钟内"></div></div></div><div class="modal-foot"><button class="btn btn-outline" data-action="close-modal" data-target="modal-service">取消</button><button class="btn btn-primary" data-action="service-save">创建服务单</button></div></div></div>
+
+<div class="drawer-mask" id="drawerMask" data-action="close-drawer"></div><aside class="drawer" id="roomDrawer"><div class="drawer-head"><span id="drawerTitle">房间详情</span><button class="btn btn-outline btn-sm ms-auto" data-action="close-drawer">关闭</button></div><div class="drawer-body" id="drawerBody"></div></aside>
 
 <div class="toast-msg" id="toastMsg"></div>
 <noscript><div style="position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;font-size:16px">请启用 JavaScript 以运行本演示系统</div></noscript>
@@ -1071,12 +1172,13 @@ function renderDashboard(){
 }
 
 function renderOrders(){
-  var fFrom=$('#fDateFrom').value, fTo=$('#fDateTo').value, fSt=$('#fStatus').value, fCo=$('#fCompany').value.trim();
+  var fFrom=$('#fDateFrom').value, fTo=$('#fDateTo').value, fSt=$('#fStatus').value, fType=($('#fOrderType')||{}).value||'', fCo=$('#fCompany').value.trim();
   var list=state.orders.filter(function(o){
     if(fFrom && o.checkIn<fFrom) return false;
     if(fTo && o.checkIn>fTo) return false;
     if(fSt && o.status!==fSt) return false;
-    if(fCo && o.companyName.indexOf(fCo)===-1) return false;
+    if(fType && o.orderType!==fType) return false;
+    if(fCo && ((o.companyName||'')+(o.guestName||'')).indexOf(fCo)===-1) return false;
     return true;
   }).sort(function(a,b){return b.checkIn.localeCompare(a.checkIn);});
   function updateBulkUI(){
@@ -1100,10 +1202,10 @@ $('#orderCount').textContent='共 '+list.length+' 条订单';
   $('#ordersTbody').innerHTML = list.map(function(o){
     var ops='<button class="btn btn-outline btn-sm" data-action="open-order" data-id="'+o.id+'">查看详情</button>';
     if(o.status==='待确认') ops+='<button class="btn btn-success btn-sm" data-action="confirm-order" data-id="'+o.id+'">确认订单</button><button class="btn btn-danger btn-sm" data-action="reject-order" data-id="'+o.id+'">拒绝订单</button>';
-    if(o.status==='已确认') ops+='<button class="btn btn-primary btn-sm" data-action="checkin-order" data-id="'+o.id+'">办理入住</button><button class="btn btn-outline btn-sm" style="color:#b91c1c;border-color:#b91c1c" data-action="cancel-order" data-id="'+o.id+'">取消订单</button>';
+    if(o.status==='已确认') ops+=(o.assignedRoom?'':'<button class="btn btn-success btn-sm" data-action="assign-order-room" data-id="'+o.id+'">预分房</button>')+'<button class="btn btn-primary btn-sm" data-action="checkin-order" data-id="'+o.id+'">办理入住</button><button class="btn btn-outline btn-sm" style="color:#b91c1c;border-color:#b91c1c" data-action="cancel-order" data-id="'+o.id+'">取消订单</button>';
     if(o.status==='已入住') ops+='<button class="btn btn-primary btn-sm" data-action="checkout-order" data-id="'+o.id+'">办理离店</button>';
     if(o.status==='到店无房异常') ops+='<span class="badge-status st-cancelled">异常 · 请联系客户</span>';
-    return '<tr><td><input type="checkbox" class="row-check" data-action="toggle-row" data-id="'+o.id+'"></td><td class="text-primary fw-semibold">'+o.id+'</td><td>'+o.companyName+'</td><td>'+o.checkIn+'</td><td>'+o.checkOut+'</td><td>'+o.roomTypeName+'</td><td>'+o.qty+'</td><td>'+money(o.rate)+'</td><td class="fw-semibold">'+money(o.total)+'</td><td>'+statusBadge(o.status)+'</td><td>'+ops+'</td></tr>';
+    return '<tr><td><input type="checkbox" class="row-check" data-action="toggle-row" data-id="'+o.id+'"></td><td class="text-primary fw-semibold">'+o.id+'</td><td>'+(o.guestName||o.companyName)+'<div class="small text-muted">'+(o.companyName||'个人住客')+'</div></td><td><span class="source-tag">'+(o.source||'企业协议')+'</span></td><td>'+(o.orderType||'企业协议价订单')+(o.contractId?'<div class="small text-muted">'+o.contractId+'</div>':'')+'</td><td>'+o.checkIn+'</td><td>'+o.checkOut+'</td><td>'+o.roomTypeName+'</td><td>'+(o.assignedRoom?'<span class="badge-status st-confirmed">'+o.assignedRoom+'</span>':'<span class="text-muted">待分配</span>')+'</td><td>'+o.qty+'</td><td>'+money(o.rate)+'</td><td class="fw-semibold">'+money(o.total)+'</td><td>'+statusBadge(o.status)+'</td><td>'+ops+'</td></tr>';
   }).join('');
   updateBulkUI();
 }
@@ -1738,13 +1840,8 @@ function checkinOrder(id, opts){
   opts = opts || {};
   var o=state.orders.find(function(x){return x.id===id;}); if(!o) return;
   if(!OrderStore.canTransition(o.status,'已入住')){ toast('当前状态【'+o.status+'】无法办理入住',true); return; }
-  if(!opts.skipConfirm && !window.confirm('为 '+o.companyName+' 办理 '+o.qty+' 间 '+o.roomTypeName+' 入住吗？\n\n点击「确定」后状态变为【已入住】并占用当日房态，8 秒内可撤销。')) return;
+  if(!opts.skipConfirm && !window.confirm('为 '+o.companyName+' 办理 '+o.qty+' 间 '+o.roomTypeName+' 入住吗？\n\n确认后订单将变为【已入住】并占用对应房态。')) return;
   var prevStatus=o.status;
-  var prevInv=[];
-  eachNight(o, function(date){
-    var inv=state.inventory[date+'_'+o.roomTypeId];
-    prevInv.push({date:date, booked:inv?inv.booked:0, checkedIn:inv?inv.checkedIn:0});
-  });
   eachNight(o, function(date){
     var inv=state.inventory[date+'_'+o.roomTypeId];
     if(inv) inv.booked=Math.max(0,inv.booked-o.qty);
@@ -1755,16 +1852,7 @@ function checkinOrder(id, opts){
   o.status='已入住';
   o.ops.push({time: nowStr(), actor: state.hotel.user.name, action:'办理入住'});
   logOp('办理入住 '+o.id, prevStatus, '已入住');
-  toastWithUndo('入住办理成功 · '+o.companyName+' '+o.qty+' 间 '+o.roomTypeName+'，可在 8 秒内撤销', function(){
-    o.status=prevStatus;
-    o.ops.pop();
-    prevInv.forEach(function(p){
-      var inv2=state.inventory[p.date+'_'+o.roomTypeId];
-      if(inv2){ inv2.booked=p.booked; inv2.checkedIn=p.checkedIn; }
-    });
-    logOp('撤销：办理入住 '+o.id, '已入住', prevStatus);
-    rerenderAll();
-  }, 8000);
+  toast('入住办理成功 · '+o.companyName+' '+o.qty+' 间 '+o.roomTypeName);
   rerenderAll();
 }
 function cancelOrder(id, opts){
@@ -1908,6 +1996,7 @@ function openOrderDetail(id){
     ['企业名称', o.companyName],
     ['入住人', o.guestName || o.contact],
     ['房型', o.roomTypeName],
+    ['预订房号', o.assignedRoom || '待分配'],
     ['房间数量', o.qty+' 间'],
     ['入住日期', o.checkIn],
     ['离店日期', o.checkOut],
@@ -2289,7 +2378,7 @@ function rerenderAll(){
 }
 
 function goto(section){
-  var moduleMap={dashboard:'数据洞察',orders:'订单管理',rooms:'房态房价',companies:'企业客户',contracts:'协议合同',analytics:'数据洞察',settings:'系统设置'};
+  var moduleMap={dashboard:'数据洞察',checkin:'订单管理',orders:'订单管理',floorplan:'房态房价',rooms:'房态房价',guests:'企业客户',companies:'企业客户',contracts:'协议合同',service:'订单管理',tasks:'订单管理',analytics:'数据洞察',settings:'系统设置'};
   if(moduleMap[section] && !hasPerm(moduleMap[section],'view')){
     toast('当前角色「'+state.currentUser.role+'」暂无访问权限',true);
     section='dashboard';
@@ -2491,7 +2580,7 @@ function applyPermToUI(){
   // 1. 顶部导航：缺查看权限的隐藏
   $$('.sidebar .nav-item').forEach(function(n){
     var sec=n.getAttribute('data-section');
-    var moduleMap={dashboard:'数据洞察',orders:'订单管理',rooms:'房态房价',companies:'企业客户',contracts:'协议合同',analytics:'数据洞察',settings:'系统设置'};
+    var moduleMap={dashboard:'数据洞察',checkin:'订单管理',orders:'订单管理',floorplan:'房态房价',rooms:'房态房价',guests:'企业客户',companies:'企业客户',contracts:'协议合同',service:'订单管理',tasks:'订单管理',analytics:'数据洞察',settings:'系统设置'};
     var mod=moduleMap[sec];
     var allow=hasPerm(mod,'view');
     n.style.display= allow ? '' : 'none';
@@ -2609,7 +2698,7 @@ function handleAction(action, el){
       break;
     case 'toggle-notif': toggleNotif(); break;
     case 'apply-filter': renderOrders(); break;
-    case 'reset-filter': $('#fDateFrom').value=''; $('#fDateTo').value=''; $('#fStatus').value=''; $('#fCompany').value=''; renderOrders(); break;
+    case 'reset-filter': $('#fDateFrom').value=''; $('#fDateTo').value=''; $('#fStatus').value=''; if($('#fOrderType'))$('#fOrderType').value=''; $('#fCompany').value=''; renderOrders(); break;
     case 'shift-month': shiftMonth(parseInt(el.getAttribute('data-delta'),10)); break;
     case 'tab': switchTab(el.getAttribute('data-tab')); break;
     case 'save-rate': saveRateTable(); break;
@@ -2717,5 +2806,195 @@ function boot(){
 boot();
 window.__state=state;
 window.__app={doLogin:doLogin, skipLogin:skipLogin, logout:logout, goto:goto, confirmOrder:confirmOrder, handleAction:handleAction, rerenderAll:rerenderAll};
+
+/* ===== PMS enhancement v4：具体房号、住客偏好、分房、任务联动 ===== */
+(function(){
+  var ext={floor:9,checkinStep:1,activeGuest:null,selectedRoom:null,assignOrder:null,assignRoom:null};
+  state.guests=[
+    {id:'G001',name:'陈思远',phone:'138****6218',member:'金卡会员',visits:8,last:'2026-06-12',order:'HL20260918001',source:'携程',roomType:'行政套房',arrival:'13:00',departure:'2026-09-20 12:00',adults:1,children:0,prefs:['高楼层','无烟','远离电梯'],rights:['优先分房','延迟退房至14:00'],assigned:''},
+    {id:'G002',name:'王哲',phone:'139****3702',member:'钻石会员',visits:15,last:'2026-08-22',order:'HL20260918002',source:'酒店App',roomType:'豪华大床房',arrival:'12:00',departure:'2026-09-19 12:00',adults:2,children:0,prefs:['高楼层','安静','无烟'],rights:['提前入住','房型升级','双早'],assigned:''},
+    {id:'G003',name:'周妍',phone:'186****0931',member:'银卡会员',visits:3,last:'2026-03-05',order:'HL20260918003',source:'酒店官网',roomType:'豪华双床房',arrival:'15:30',departure:'2026-09-21 12:00',adults:2,children:1,prefs:['远离电梯','儿童用品'],rights:['欢迎礼遇'],assigned:'705'},
+    {id:'G004',name:'林嘉树',phone:'137****8840',member:'普通会员',visits:1,last:'首次入住',order:'HL20260918004',source:'前台预订',roomType:'标准大床房',arrival:'18:00',departure:'2026-09-19 12:00',adults:1,children:0,prefs:['无烟'],rights:['会员价'],assigned:'503'},
+    {id:'G005',name:'李晴',phone:'158****1129',member:'金卡会员',visits:11,last:'当前入住',order:'HL20260916009',source:'企业协议',roomType:'行政套房',arrival:'已入住',departure:'今日 12:00',adults:1,children:0,prefs:['高楼层','无烟'],rights:['延迟退房'],assigned:'801'}
+  ];
+  /* 为原订单补充类型与来源，并把散客/会员订单接入同一订单中心 */
+  var historyRoomPools={RT1:['304','502','505','601','605','703','704','805','903'],RT2:['302','504','602','604','702','804'],RT3:['301','501','701','801','901','902','904']},historyRoomCursor={RT1:0,RT2:0,RT3:0};
+  state.orders.forEach(function(o,i){
+    o.source='企业协议';o.orderType='企业协议价订单';o.contractId=o.contractId||'HT-2026-'+String(i%5+1).padStart(3,'0');
+    if(o.status==='已离店'||o.status==='已入住'){
+      var pool=historyRoomPools[o.roomTypeId]||historyRoomPools.RT1,rooms=[];
+      for(var n=0;n<o.qty;n++){rooms.push(pool[historyRoomCursor[o.roomTypeId]%pool.length]);historyRoomCursor[o.roomTypeId]++;}
+      o.assignedRoom=rooms.join('、');
+    }
+  });
+  state.guests.filter(function(g){return g.arrival!=='已入住';}).forEach(function(g,i){
+    var rt=i===0?state.roomTypes[2]:(i===2?state.roomTypes[1]:state.roomTypes[0]);
+    state.orders.push({id:g.order,companyId:'PERSONAL',companyName:'个人住客',guestName:g.name,checkIn:todayStr(),checkOut:g.departure.slice(0,10),roomTypeId:rt.id,roomTypeName:g.roomType,qty:1,rate:rt.basePrice,total:rt.basePrice*2,status:'已确认',contact:g.name,phone:g.phone,specialReq:g.prefs.join('、'),createdAt:todayStr()+' 09:00',source:g.source,orderType:g.source==='酒店App'?'会员订单':'普通散客订单',contractId:'',ops:[{time:todayStr()+' 09:00',actor:g.name,action:'创建订单'}]});
+  });
+  var roomSeeds={
+    3:[['301','available'],['302','occupied'],['303','cleaning'],['304','available'],['305','maintenance']],
+    5:[['501','occupied'],['502','available'],['503','reserved'],['504','cleaning'],['505','available']],
+    6:[['601','available'],['602','occupied'],['603','occupied'],['604','cleaning'],['605','available']],
+    7:[['701','cleaning'],['702','occupied'],['703','available'],['704','available'],['705','reserved']],
+    8:[['801','occupied'],['802','available'],['803','cleaning'],['804','occupied'],['805','available']],
+    9:[['901','available'],['902','occupied'],['903','available'],['904','reserved'],['905','maintenance']]
+  };
+  state.physicalRooms=[];
+  Object.keys(roomSeeds).forEach(function(f){roomSeeds[f].forEach(function(x,i){
+    var high=+f>=8, suite=(i===0||+f===9), type=suite?'行政套房':(i%2?'豪华双床房':'豪华大床房');
+    var guest=x[1]==='occupied'?(x[0]==='801'?'李晴':['赵可','孙航','顾琳','许言'][i%4]):'';
+    state.physicalRooms.push({no:x[0],floor:+f,status:x[1],type:type,guest:guest,checkout:guest?(x[0]==='801'?'申请14:00':'今日 12:00'):'',next:x[1]==='reserved'?'今日 '+(13+i)+':00':'',tags:[high?'高楼层':'安静',i===1?'靠近电梯':'远离电梯',i===3?'景观房':'无烟']});
+  });});
+  /* 已完成预分房的演示订单：订单、住客与楼层房态使用同一个房号 */
+  state.guests.forEach(function(g){if(g.assigned){var o=state.orders.find(function(x){return x.id===g.order;});if(o)o.assignedRoom=g.assigned;var r=state.physicalRooms.find(function(x){return x.no===g.assigned;});if(r&&g.arrival!=='已入住'){r.status='reserved';r.next='今日 '+g.arrival;r.guest='';}}});
+  state.tasks=[
+    {id:'T2026091801',room:'701',type:'优先清扫',desc:'钻石会员申请12:00提前入住',owner:'客房部 · 刘阿姨',priority:'高',status:'处理中',due:'11:30'},
+    {id:'T2026091802',room:'305',type:'设施维修',desc:'浴室水压异常，工程部检查',owner:'工程部 · 赵工',priority:'中',status:'待接单',due:'14:00'},
+    {id:'T2026091803',room:'801',type:'退房跟进',desc:'延迟退房可能影响下一位住客',owner:'前台 · 小张',priority:'高',status:'待确认',due:'12:00'},
+    {id:'T2026091804',room:'503',type:'房间检查',desc:'新住客18:00到店前完成复核',owner:'客房部 · 陈师傅',priority:'低',status:'已完成',due:'16:30'}
+  ];
+  state.services=[
+    {id:'CS20260918001',guest:'李晴',room:'801',type:'客房送物',desc:'增加两个乳胶枕和一瓶饮用水',priority:'普通',owner:'客房部 · 刘阿姨',due:'10:30',status:'处理中',created:'10:05'},
+    {id:'CS20260918002',guest:'赵可',room:'602',type:'叫醒服务',desc:'明早06:30电话叫醒',priority:'普通',owner:'前台 · 小张',due:'明日06:30',status:'待受理',created:'10:12'},
+    {id:'CS20260918003',guest:'孙航',room:'702',type:'设施报修',desc:'空调制冷效果较弱，请上门检查',priority:'紧急',owner:'工程部 · 赵工',due:'20分钟内',status:'处理中',created:'10:18'},
+    {id:'CS20260917009',guest:'顾琳',room:'804',type:'客诉处理',desc:'夜间走廊噪声反馈，已致歉并赠送早餐',priority:'紧急',owner:'大堂经理 · 周经理',due:'已完成',status:'待回访',created:'昨晚23:10'},
+    {id:'CS20260917006',guest:'林嘉树',room:'503',type:'行李服务',desc:'行李已送至房间并由住客确认',priority:'低',owner:'礼宾部 · 陈伟',due:'已完成',status:'已完成',created:'昨天18:20'}
+  ];
+  state.requests=[
+    {id:'R01',kind:'延迟退房',guest:'李晴',member:'金卡会员',room:'801',from:'12:00',to:'14:00',conflict:'下一位住客13:00到店；清扫需45分钟',danger:true,status:'待处理',suggest:'建议拒绝，或将下一位住客调整至802'},
+    {id:'R02',kind:'提前入住',guest:'王哲',member:'钻石会员',room:'701',from:'14:00',to:'12:00',conflict:'701待清扫；703已清扫可用',danger:false,status:'待处理',suggest:'建议改分703并批准提前入住'},
+    {id:'R03',kind:'延迟退房',guest:'赵可',member:'银卡会员',room:'602',from:'12:00',to:'13:00',conflict:'当日无后续预订',danger:false,status:'待处理',suggest:'当前入住率86%，建议批准'}
+  ];
+  function levelBadge(level){var c=level==='钻石会员'?'diamond':(level==='银卡会员'?'silver':'');return '<span class="member-level '+c+'">'+level+'</span>';}
+  function statusLabel(s){return {available:'空闲已清扫',occupied:'已入住',cleaning:'待清扫',reserved:'即将入住',maintenance:'维修中'}[s]||s;}
+  function renderArrivals(){
+    var body=$('#arrivalTbody'); if(!body)return;
+    body.innerHTML=state.guests.filter(function(g){return g.arrival!=='已入住';}).map(function(g){return '<tr><td><b>'+g.order+'</b></td><td>'+g.name+'<div class="small text-muted">'+g.phone+'</div></td><td>'+g.source+'</td><td>'+levelBadge(g.member)+'</td><td>'+g.roomType+'</td><td>'+g.arrival+'</td><td>'+g.prefs.slice(0,2).map(function(p){return '<span class="tag">'+p+'</span>';}).join(' ')+'</td><td>'+(g.assigned?'<span class="badge-status st-confirmed">已分 '+g.assigned+'</span>':'<span class="badge-status st-pending">待分房</span>')+'</td><td><button class="btn btn-primary btn-sm" data-action="start-checkin" data-guest="'+g.id+'">办理入住</button></td></tr>';}).join('');
+  }
+  function renderFloors(){
+    var tabs=$('#floorTabs');if(!tabs)return;
+    tabs.innerHTML=[3,5,6,7,8,9].map(function(f){return '<button class="floor-tab '+(ext.floor===f?'active':'')+'" data-action="floor-select" data-floor="'+f+'">'+f+'楼</button>';}).join('');
+    var filter=$('#floorStatus').value;
+    var list=state.physicalRooms.filter(function(r){return r.floor===ext.floor&&(!filter||r.status===filter);});
+    $('#roomGrid').innerHTML=list.map(function(r){return '<div class="room-card '+r.status+'" data-action="open-room" data-room="'+r.no+'"><div style="display:flex;justify-content:space-between"><span class="room-no">'+r.no+'</span><span class="small"><i class="status-dot dot-'+r.status+'"></i>'+statusLabel(r.status)+'</span></div><div class="room-type">'+r.type+'</div><div class="room-meta">'+(r.guest?'住客：'+r.guest+'<br>预计退房：'+r.checkout:(r.next?'下一位到店：'+r.next:'当前可立即分配'))+'</div><div class="room-tags">'+r.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</div></div>';}).join('')||'<div class="empty-state">当前筛选条件下暂无房间</div>';
+  }
+  function renderGuests(){
+    var q=(($('#guestSearch')||{}).value||'').trim(), lv=(($('#guestLevel')||{}).value||'');
+    var list=state.guests.filter(function(g){return (!q||(g.name+g.phone+g.id).indexOf(q)>=0)&&(!lv||g.member===lv);});
+    $('#guestTbody').innerHTML=list.map(function(g){return '<tr><td><b>'+g.name+'</b><div class="small text-muted">'+g.id+'</div></td><td>'+g.phone+'</td><td>'+levelBadge(g.member)+'</td><td>'+g.visits+'次</td><td>'+g.prefs.map(function(p){return '<span class="tag">'+p+'</span>';}).join(' ')+'</td><td>'+g.rights.join('、')+'</td><td>'+g.last+'</td><td><button class="btn btn-outline btn-sm" data-action="guest-detail" data-guest="'+g.id+'">查看档案</button></td></tr>';}).join('');
+  }
+  function renderTasks(){
+    var wrap=$('#taskKanban');if(!wrap)return;var sts=['待接单','处理中','待确认','已完成'];
+    wrap.innerHTML=sts.map(function(st){var a=state.tasks.filter(function(t){return t.status===st;});return '<div class="kanban-col"><div class="kanban-head"><span>'+st+'</span><span class="badge-status st-confirmed">'+a.length+'</span></div>'+a.map(function(t){return '<div class="task-card"><div class="fw-semibold">'+t.room+' · '+t.type+'</div><div class="small text-muted mt-1">'+t.desc+'</div><div class="small mt-2 '+(t.priority==='高'?'priority-high':t.priority==='中'?'priority-medium':'')+'">'+t.priority+'优先级 · '+t.due+'前</div><div class="small text-muted">'+t.owner+'</div>'+(st!=='已完成'?'<button class="btn btn-outline btn-sm mt-2" data-action="task-advance" data-task="'+t.id+'">推进状态</button>':'')+'</div>';}).join('')+'</div>';}).join('');
+    $('#requestList').innerHTML=state.requests.map(function(r){return '<div class="request-card '+(r.danger?'danger':'')+'"><div class="request-top"><b>'+r.kind+' · '+r.guest+'</b>'+levelBadge(r.member)+'<span class="ms-auto badge-status '+(r.status==='待处理'?'st-pending':'st-checkedin')+'">'+r.status+'</span></div><div class="small">房间 '+r.room+' · '+r.from+' → '+r.to+'</div><div class="small '+(r.danger?'priority-high':'text-muted')+' mt-1">'+(r.danger?'⚠ ':'')+r.conflict+'</div><div class="small text-primary mt-1">系统建议：'+r.suggest+'</div>'+(r.status==='待处理'?'<div class="request-actions"><button class="btn btn-success btn-sm" data-action="request-handle" data-result="已批准" data-request="'+r.id+'">批准</button><button class="btn btn-danger btn-sm" data-action="request-handle" data-result="已拒绝" data-request="'+r.id+'">拒绝</button><button class="btn btn-outline btn-sm" data-action="open-room" data-room="'+r.room+'">查看房间</button></div>':'')+'</div>';}).join('');
+  }
+  function renderServices(){
+    if(!$('#serviceTbody'))return;var st=$('#serviceStatus').value,tp=$('#serviceType').value,q=($('#serviceSearch').value||'').trim();
+    var list=state.services.filter(function(s){return (!st||s.status===st)&&(!tp||s.type===tp)&&(!q||(s.guest+s.room+s.desc).indexOf(q)>=0);});
+    var pending=state.services.filter(function(s){return s.status==='待受理';}).length,doing=state.services.filter(function(s){return s.status==='处理中';}).length,urgent=state.services.filter(function(s){return s.priority==='紧急'&&s.status!=='已完成';}).length,done=state.services.filter(function(s){return s.status==='已完成';}).length;
+    $('#serviceMetrics').innerHTML='<div class="card metric"><div class="text-muted">待受理</div><div class="num" style="color:#b45309">'+pending+'</div><div class="trend">需尽快分配负责人</div></div><div class="card metric"><div class="text-muted">处理中</div><div class="num" style="color:#1d4ed8">'+doing+'</div><div class="trend">实时跟踪处理进度</div></div><div class="card metric"><div class="text-muted">紧急服务</div><div class="num" style="color:#b91c1c">'+urgent+'</div><div class="trend">客诉与设施故障优先</div></div><div class="card metric"><div class="text-muted">今日完成</div><div class="num" style="color:#047857">'+done+'</div><div class="trend">完成后进入回访闭环</div></div>';
+    $('#serviceCount').textContent='共 '+list.length+' 条';
+    var badge={待受理:'st-pending',处理中:'st-confirmed',待回访:'st-pending',已完成:'st-checkedin'};
+    $('#serviceTbody').innerHTML=list.map(function(s){return '<tr><td class="text-primary fw-semibold">'+s.id+'</td><td>'+s.guest+'</td><td><button class="btn btn-link" data-action="open-room" data-room="'+s.room+'">'+s.room+'</button></td><td>'+s.type+'</td><td style="max-width:250px">'+s.desc+'<div class="small text-muted">创建：'+s.created+'</div></td><td class="'+(s.priority==='紧急'?'priority-high':'')+'">'+s.priority+'</td><td>'+s.owner+'</td><td>'+s.due+'</td><td><span class="badge-status '+badge[s.status]+'">'+s.status+'</span></td><td>'+(s.status==='已完成'?'<span class="small text-muted">已闭环</span>':'<button class="btn btn-primary btn-sm" data-action="service-advance" data-service="'+s.id+'">'+(s.status==='待回访'?'完成回访':'推进处理')+'</button>')+'</td></tr>';}).join('')||'<tr><td colspan="10" class="empty-state">暂无符合条件的服务请求</td></tr>';
+  }
+  function openRoom(no){var r=state.physicalRooms.find(function(x){return x.no===no;});if(!r)return;$('#drawerTitle').textContent='房间 '+r.no+' · '+r.type;$('#drawerBody').innerHTML='<div class="detail-grid"><div class="info-box"><div class="k">当前状态</div><div class="v"><i class="status-dot dot-'+r.status+'"></i>'+statusLabel(r.status)+'</div></div><div class="info-box"><div class="k">所在楼层</div><div class="v">'+r.floor+'楼</div></div><div class="info-box"><div class="k">当前住客</div><div class="v">'+(r.guest||'—')+'</div></div><div class="info-box"><div class="k">预计退房</div><div class="v">'+(r.checkout||'—')+'</div></div></div><h5>房间属性</h5><div class="room-tags">'+r.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</div><h5>下一笔安排</h5><div class="info-box">'+(r.next?'下一位住客预计 '+r.next+' 到店':'暂无后续预订，可立即分配')+'</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn btn-primary" data-action="room-task" data-room="'+r.no+'">创建任务</button>'+(r.status==='available'?'<button class="btn btn-outline" data-action="room-reserve" data-room="'+r.no+'">预留房间</button>':'')+'</div>';$('#drawerMask').classList.add('show');$('#roomDrawer').classList.add('show');}
+  function closeDrawer(){$('#drawerMask').classList.remove('show');$('#roomDrawer').classList.remove('show');}
+  function compatibleRooms(o){
+    var wanted=o.roomTypeName.indexOf('套房')>=0?'行政套房':(o.roomTypeName.indexOf('双床')>=0?'豪华双床房':'豪华大床房');
+    var exact=state.physicalRooms.filter(function(r){return r.status==='available'&&r.type===wanted;});
+    return exact.length?exact:state.physicalRooms.filter(function(r){return r.status==='available';});
+  }
+  function openAssign(orderId){
+    var o=state.orders.find(function(x){return x.id===orderId;});if(!o)return;ext.assignOrder=o;ext.assignRoom=null;$('#assignOrderNo').textContent=o.id;$('#assignGuestInfo').innerHTML='<b>'+(o.guestName||o.contact)+'</b> · '+o.roomTypeName+' · '+o.checkIn+' 至 '+o.checkOut+(o.specialReq?'<br>偏好：'+o.specialReq:'');
+    var rooms=compatibleRooms(o);if(rooms.length)ext.assignRoom=rooms[0].no;
+    $('#assignRoomList').innerHTML=rooms.map(function(r){return '<div class="recommend-card '+(ext.assignRoom===r.no?'selected':'')+'" data-action="assign-select" data-room="'+r.no+'"><div style="display:flex"><b>'+r.no+' · '+r.type+'</b><span class="match ms-auto">可分配</span></div><div class="small text-muted mt-1">'+r.floor+'楼 · '+r.tags.join(' · ')+' · 已清扫</div></div>';}).join('')||'<div class="empty-state">暂无符合条件的可用房间</div>';showModal('modal-assign');
+  }
+  function saveAssign(){
+    var o=ext.assignOrder;if(!o||!ext.assignRoom){toast('请选择可分配房间',true);return;}
+    if(o.assignedRoom){o.assignedRoom.split('、').forEach(function(no){var old=state.physicalRooms.find(function(x){return x.no===no;});if(old&&old.status==='reserved'){old.status='available';old.next='';}});}
+    var available=compatibleRooms(o),first=available.find(function(x){return x.no===ext.assignRoom;}),chosen=[];if(first)chosen.push(first);available.forEach(function(x){if(chosen.length<o.qty&&x.no!==ext.assignRoom)chosen.push(x);});
+    if(chosen.length<o.qty){toast('当前仅有 '+chosen.length+' 间符合条件的房间，无法满足 '+o.qty+' 间订单',true);return;}
+    var arrival=((state.guests.find(function(g){return g.order===o.id;})||{}).arrival||'14:00');chosen.forEach(function(r){r.status='reserved';r.next=o.checkIn+' '+arrival;});o.assignedRoom=chosen.map(function(r){return r.no;}).join('、');
+    var g=state.guests.find(function(x){return x.order===o.id;});if(g)g.assigned=chosen[0].no;hideModal('modal-assign');renderOrders();renderFloors();renderArrivals();toast('预分房成功 · 已锁定 '+o.assignedRoom);appendAudit(null,'房态房价',o.id,'订单预分房','待分配',o.assignedRoom);
+  }
+  function openService(){var occupied=state.physicalRooms.filter(function(r){return r.status==='occupied';});$('#serviceRoom').innerHTML=occupied.map(function(r){return '<option value="'+r.no+'">'+r.no+' · '+(r.guest||'在住客人')+'</option>';}).join('');function sync(){var r=state.physicalRooms.find(function(x){return x.no===$('#serviceRoom').value;});$('#serviceGuest').value=r?r.guest:'';}sync();$('#serviceRoom').onchange=sync;$('#newServiceDesc').value='';$('#newServiceDue').value='20分钟内';showModal('modal-service');}
+  function openCheckin(gid){ext.activeGuest=state.guests.find(function(g){return g.id===gid;})||state.guests[0];ext.checkinStep=1;var linked=state.orders.find(function(o){return o.id===ext.activeGuest.order;});ext.selectedRoom=ext.activeGuest.assigned||(linked&&linked.assignedRoom)||null;$('#checkinOrderNo').textContent=ext.activeGuest.order;renderCheckin();showModal('modal-checkin');}
+  function matches(g,r){var score=72;if(g.prefs.indexOf('高楼层')>=0&&r.floor>=8)score+=10;if(g.prefs.indexOf('无烟')>=0&&r.tags.indexOf('无烟')>=0)score+=8;if(g.prefs.indexOf('远离电梯')>=0&&r.tags.indexOf('远离电梯')>=0)score+=8;if(r.status==='available')score+=2;return Math.min(score,98);}
+  function recommends(g){return state.physicalRooms.filter(function(r){return r.status==='available'||r.no===g.assigned;}).map(function(r){return {r:r,s:Math.min(99,matches(g,r)+(r.no===g.assigned?20:0))};}).sort(function(a,b){return b.s-a.s;}).slice(0,3);}
+  function renderCheckin(){var g=ext.activeGuest,s=ext.checkinStep;$$('#modal-checkin .step').forEach(function(x,i){x.classList.toggle('active',i===s-1);x.classList.toggle('done',i<s-1);});$('#checkinPrev').style.visibility=s===1?'hidden':'visible';$('#checkinNext').textContent=s===4?'确认入住':'下一步';var h='';
+    if(s===1)h='<div class="detail-grid"><div class="info-box"><div class="k">订单编号</div><div class="v">'+g.order+'</div></div><div class="info-box"><div class="k">订单来源</div><div class="v">'+g.source+' <span class="source-tag">渠道订单</span></div></div><div class="info-box"><div class="k">预订房型</div><div class="v">'+g.roomType+'</div></div><div class="info-box"><div class="k">入住安排</div><div class="v">今日—'+g.departure+'</div></div></div><div class="alert info mt-3">已找到住客订单，请核对预订信息后继续。</div>';
+    if(s===2)h='<div class="detail-grid"><div><label class="form-label">住客姓名</label><input class="form-control" value="'+g.name+'"></div><div><label class="form-label">手机号</label><input class="form-control" value="'+g.phone+'"></div><div><label class="form-label">入住人数</label><input class="form-control" value="'+g.adults+'位成人 · '+g.children+'位儿童"></div><div><label class="form-label">会员等级</label><div style="padding:7px 0">'+levelBadge(g.member)+'</div></div></div><h5>本次偏好与权益</h5><div class="pref-grid">'+g.prefs.concat(g.rights).map(function(p){return '<div class="pref-chip on">✓ '+p+'</div>';}).join('')+'</div><div class="small text-muted mt-3">偏好来源：会员档案与本次订单，需由前台确认后应用。</div>';
+    if(s===3){var rec=recommends(g);if(!ext.selectedRoom&&rec.length)ext.selectedRoom=rec[0].r.no;h='<div class="small text-muted mb-2">系统根据预订房型、实时房态、会员等级和住客偏好推荐：</div>'+rec.map(function(x,i){return '<div class="recommend-card '+(ext.selectedRoom===x.r.no?'selected':'')+'" data-action="select-room" data-room="'+x.r.no+'"><div style="display:flex;align-items:center"><b>'+x.r.no+' · '+x.r.type+'</b><span class="match ms-auto">匹配度 '+x.s+'%</span></div><div class="small text-muted mt-1">'+x.r.floor+'楼 · '+x.r.tags.join(' · ')+' · 已清扫可入住</div><div class="small text-primary mt-1">'+(i===0?'推荐理由：高楼层、无烟且远离电梯，符合主要偏好':'可选房间：当前无周转冲突')+'</div></div>';}).join('');}
+    if(s===4){var rr=state.physicalRooms.find(function(r){return r.no===ext.selectedRoom;});h='<div class="alert ok">信息已核验，房间已匹配。确认后将同步更新订单、房态和前台记录。</div><div class="detail-grid"><div class="info-box"><div class="k">住客</div><div class="v">'+g.name+' · '+g.member+'</div></div><div class="info-box"><div class="k">分配房间</div><div class="v">'+rr.no+' · '+rr.type+'</div></div><div class="info-box"><div class="k">预计退房</div><div class="v">'+g.departure+'</div></div><div class="info-box"><div class="k">入住偏好</div><div class="v">'+g.prefs.join('、')+'</div></div></div>';}
+    $('#checkinBody').innerHTML=h;
+  }
+  function confirmCheckin(){
+    var g=ext.activeGuest,r=state.physicalRooms.find(function(x){return x.no===ext.selectedRoom;});if(!r)return;
+    g.assigned=r.no;g.arrival='已入住';g.last='当前入住';r.status='occupied';r.guest=g.name;r.checkout=g.departure;r.next='';
+    var o=state.orders.find(function(x){return x.id===g.order;});
+    if(o){o.status='已入住';o.assignedRoom=r.no;o.ops.push({time:nowStr(),actor:state.hotel.user.name,action:'办理入住并分配 '+r.no});var inv=state.inventory[o.checkIn+'_'+o.roomTypeId];if(inv){inv.booked=Math.max(0,inv.booked-o.qty);inv.checkedIn+=o.qty;}}
+    state.tasks.unshift({id:'T'+Date.now(),room:r.no,type:'入住复核',desc:'核对 '+g.name+' 的欢迎礼遇与特殊偏好',owner:'客房部 · 陈师傅',priority:'中',status:'待接单',due:'30分钟内'});
+    hideModal('modal-checkin');renderExt();renderOrders();renderDashboard();renderCalendar();renderAnalytics();
+    toast('入住办理成功 · '+g.name+' 已分配 '+r.no+' 房，数据已同步');appendAudit(null,'订单管理',g.order,'办理入住并分房','待入住','已入住 · '+r.no);
+  }
+  function renderExt(){renderArrivals();renderFloors();renderGuests();renderTasks();renderServices();}
+  var oldGoto=goto;goto=function(section){oldGoto(section);if(section==='orders')renderOrders();if(['checkin','floorplan','guests','service','tasks'].indexOf(section)>=0)renderExt();};
+  var oldHandle=handleAction;handleAction=function(action,el){
+    if(action==='floor-select'){ext.floor=+el.getAttribute('data-floor');renderFloors();return;}
+    if(action==='refresh-floor'){renderFloors();toast('房态已更新至最新');return;}
+    if(action==='open-room'){openRoom(el.getAttribute('data-room'));return;}
+    if(action==='close-drawer'){closeDrawer();return;}
+    if(action==='room-task'){closeDrawer();$('#taskRoom').value=el.getAttribute('data-room');showModal('modal-task');return;}
+    if(action==='room-reserve'){var rr=state.physicalRooms.find(function(r){return r.no===el.getAttribute('data-room');});rr.status='reserved';closeDrawer();renderFloors();toast('已预留房间 '+rr.no);return;}
+    if(action==='assign-order-room'){openAssign(el.getAttribute('data-id'));return;}
+    if(action==='assign-select'){ext.assignRoom=el.getAttribute('data-room');openAssign(ext.assignOrder.id);ext.assignRoom=el.getAttribute('data-room');$$('#assignRoomList .recommend-card').forEach(function(x){x.classList.toggle('selected',x.getAttribute('data-room')===ext.assignRoom);});return;}
+    if(action==='assign-save'){saveAssign();return;}
+    if(action==='checkin-order'){
+      var co=state.orders.find(function(x){return x.id===el.getAttribute('data-id');}),cg=state.guests.find(function(x){return co&&x.order===co.id;});
+      if(cg){openCheckin(cg.id);return;}if(co&&!co.assignedRoom){openAssign(co.id);toast('请先为订单分配具体房号',true);return;}
+      oldHandle(action,el);if(co&&co.status==='已入住'&&co.assignedRoom){co.assignedRoom.split('、').forEach(function(no){var cr=state.physicalRooms.find(function(x){return x.no===no;});if(cr){cr.status='occupied';cr.guest=co.guestName||co.contact;cr.checkout=co.checkOut;cr.next='';}});renderFloors();}return;
+    }
+    if(action==='start-checkin'){openCheckin(el.getAttribute('data-guest'));return;}
+    if(action==='checkin-prev'){ext.checkinStep=Math.max(1,ext.checkinStep-1);renderCheckin();return;}
+    if(action==='checkin-next'){if(ext.checkinStep<4){ext.checkinStep++;renderCheckin();}else confirmCheckin();return;}
+    if(action==='select-room'){ext.selectedRoom=el.getAttribute('data-room');renderCheckin();return;}
+    if(action==='guest-search'){renderGuests();return;}
+    if(action==='guest-detail'){var g=state.guests.find(function(x){return x.id===el.getAttribute('data-guest');});$('#orderDetailBody').innerHTML='<h4>'+g.name+' '+levelBadge(g.member)+'</h4><div class="detail-grid"><div class="info-box"><div class="k">手机号</div><div class="v">'+g.phone+'</div></div><div class="info-box"><div class="k">历史入住</div><div class="v">'+g.visits+'次</div></div></div><h5>长期偏好</h5>'+g.prefs.map(function(p){return '<span class="tag">'+p+'</span>';}).join(' ')+'<h5>会员权益</h5><div>'+g.rights.join('、')+'</div>';showModal('modal-order');return;}
+    if(action==='guest-create'){$('#newGuestName').value='';$('#newGuestPhone').value='';$('#newGuestLevel').value='普通会员';$$('.new-pref').forEach(function(x){x.checked=false;});showModal('modal-guest');return;}
+    if(action==='guest-save'){
+      var name=$('#newGuestName').value.trim(),phone=$('#newGuestPhone').value.trim();if(!name||!phone){toast('请填写住客姓名和手机号',true);return;}
+      var prefs=$$('.new-pref').filter(function(x){return x.checked;}).map(function(x){return x.value;});var level=$('#newGuestLevel').value;
+      state.guests.unshift({id:'G'+String(Date.now()).slice(-5),name:name,phone:phone,member:level,visits:0,last:'首次入住',order:'—',source:'前台录入',roomType:'待预订',arrival:'待确认',departure:'—',adults:1,children:0,prefs:prefs,rights:level==='普通会员'?['会员价']:['优先分房'],assigned:''});
+      hideModal('modal-guest');renderGuests();toast('住客档案已创建 · '+name);appendAudit(null,'订单管理',name,'创建住客档案','—',level);return;
+    }
+    if(action==='task-create'){showModal('modal-task');return;}
+    if(action==='task-save'){var no=$('#taskRoom').value||'未分房';state.tasks.unshift({id:'T'+Date.now(),room:no,type:$('#taskType').value,desc:$('#taskDesc').value||'待补充任务说明',owner:$('#taskOwner').value,priority:$('#taskPriority').value,status:'待接单',due:'今日'});hideModal('modal-task');renderTasks();toast('任务创建成功 · 已通知'+$('#taskOwner').value);return;}
+    if(action==='task-advance'){var t=state.tasks.find(function(x){return x.id===el.getAttribute('data-task');}),seq=['待接单','处理中','待确认','已完成'];t.status=seq[Math.min(seq.indexOf(t.status)+1,3)];renderTasks();toast('任务状态已更新为「'+t.status+'」');return;}
+    if(action==='service-create'){openService();return;}
+    if(action==='service-save'){
+      var roomNo=$('#serviceRoom').value,guestName=$('#serviceGuest').value,desc=$('#newServiceDesc').value.trim();if(!roomNo||!desc){toast('请选择房间并填写服务内容',true);return;}
+      var type=$('#newServiceType').value,priority=$('#newServicePriority').value,owner=type==='设施报修'?'工程部 · 赵工':(type==='客诉处理'?'大堂经理 · 周经理':'客房部 · 刘阿姨');
+      state.services.unshift({id:'CS'+Date.now(),guest:guestName,room:roomNo,type:type,desc:desc,priority:priority,owner:owner,due:$('#newServiceDue').value||'尽快',status:'待受理',created:nowStr()});
+      state.tasks.unshift({id:'T'+Date.now(),room:roomNo,type:type,desc:desc,owner:owner,priority:priority==='紧急'?'高':'中',status:'待接单',due:$('#newServiceDue').value||'尽快'});
+      hideModal('modal-service');renderServices();renderTasks();toast('服务单已创建 · '+roomNo+'房 '+type);appendAudit(null,'订单管理',roomNo,'创建客户服务',guestName,type);return;
+    }
+    if(action==='service-advance'){var sv=state.services.find(function(x){return x.id===el.getAttribute('data-service');}),flow=['待受理','处理中','待回访','已完成'];sv.status=flow[Math.min(flow.indexOf(sv.status)+1,3)];renderServices();toast('服务单 '+sv.id+' 已更新为「'+sv.status+'」');return;}
+    if(action==='task-tab'){var tab=el.getAttribute('data-tab');$('#taskKanban').classList.toggle('d-none',tab!=='kanban');$('#requestList').classList.toggle('d-none',tab!=='requests');return;}
+    if(action==='request-handle'){
+      var rq=state.requests.find(function(x){return x.id===el.getAttribute('data-request');});var result=el.getAttribute('data-result');rq.status=result;
+      var room=state.physicalRooms.find(function(x){return x.no===rq.room;}),guest=state.guests.find(function(x){return x.name===rq.guest;});
+      if(result==='已批准'&&rq.kind==='延迟退房'&&room){room.checkout='今日 '+rq.to;if(guest)guest.departure='今日 '+rq.to;state.tasks.unshift({id:'T'+Date.now(),room:rq.room,type:'退房与清扫调整',desc:'退房时间调整至 '+rq.to+'，请重新安排清扫',owner:'客房部 · 刘阿姨',priority:rq.danger?'高':'中',status:'待接单',due:rq.to});}
+      if(result==='已批准'&&rq.kind==='提前入住'){
+        var target=state.physicalRooms.find(function(x){return x.no==='703';})||room;if(target){target.status='reserved';target.next='今日 '+rq.to;if(guest)guest.assigned=target.no;}
+        state.tasks.unshift({id:'T'+Date.now(),room:target?target.no:rq.room,type:'提前入住准备',desc:rq.guest+' 将于 '+rq.to+' 到店，请完成房间复核',owner:'客房部 · 陈师傅',priority:'高',status:'待接单',due:'11:30'});
+      }
+      renderExt();renderDashboard();renderCalendar();toast(rq.kind+'申请'+rq.status+' · 已同步房态与客房任务');appendAudit(null,'订单管理',rq.id,rq.kind+'审批','待处理',rq.status);return;
+    }
+    oldHandle(action,el);
+  };
+  document.addEventListener('input',function(e){if(e.target&&e.target.id==='guestSearch')renderGuests();if(e.target&&e.target.id==='serviceSearch')renderServices();});
+  document.addEventListener('change',function(e){if(e.target&&e.target.id==='floorStatus')renderFloors();if(e.target&&e.target.id==='guestLevel')renderGuests();if(e.target&&(e.target.id==='serviceStatus'||e.target.id==='serviceType'))renderServices();});
+  renderExt();renderOrders();renderDashboard();renderCalendar();window.__pmsExt=ext;window.__app.goto=goto;window.__app.handleAction=handleAction;
+})();
 
 </script>

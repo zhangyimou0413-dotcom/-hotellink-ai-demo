@@ -407,6 +407,7 @@ body{-webkit-tap-highlight-color:transparent}
 .recommend-card{border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:9px;cursor:pointer}.recommend-card:hover,.recommend-card.selected{border-color:#2563eb;background:#eff6ff}.match{font-weight:700;color:#047857}
 .request-card{border:1px solid var(--border);border-left:4px solid #f59e0b;border-radius:9px;padding:13px;margin-bottom:10px;background:#fff}.request-card.danger{border-left-color:#ef4444}.request-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}.request-actions{display:flex;gap:6px;margin-top:10px}
 .kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kanban-col{background:#eef2f7;border-radius:10px;padding:10px;min-height:280px}.kanban-head{font-weight:650;margin-bottom:9px;display:flex;justify-content:space-between}.task-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.03)}.priority-high{color:#b91c1c}.priority-medium{color:#b45309}
+.service-role-note{display:flex;align-items:center;gap:12px;padding:13px 16px;margin-bottom:14px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;color:#1e3a8a}.service-role-note b{white-space:nowrap}.service-list{display:flex;flex-direction:column;gap:10px}.service-item{border:1px solid var(--border);border-radius:10px;padding:15px;background:#fff}.service-item-top{display:flex;align-items:flex-start;gap:12px}.service-item-main{flex:1;min-width:0}.service-item-title{display:flex;align-items:center;gap:8px;font-weight:650}.service-item-meta{font-size:12px;color:#64748b;margin-top:4px}.service-demand{margin-top:9px;color:#334155}.service-progress{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;gap:4px}.service-stage{position:relative;text-align:center;font-size:11px;color:#94a3b8;padding-top:16px}.service-stage:before{content:"";position:absolute;top:5px;left:0;width:100%;height:3px;background:#e2e8f0}.service-stage:first-child:before{border-radius:4px 0 0 4px}.service-stage:last-child:before{border-radius:0 4px 4px 0}.service-stage.done{color:#1d4ed8;font-weight:600}.service-stage.done:before{background:#2563eb}.service-result{margin-top:12px;padding:10px 12px;background:#f8fafc;border-radius:8px;font-size:12px}.service-result.ok{background:#ecfdf5;color:#047857}
 .member-level{display:inline-flex;align-items:center;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:650;background:#fef3c7;color:#92400e}.member-level.diamond{background:#ede9fe;color:#6d28d9}.member-level.silver{background:#f1f5f9;color:#475569}
 .drawer{display:none;position:fixed;right:0;top:0;width:430px;max-width:94vw;height:100vh;background:#fff;z-index:1500;box-shadow:-14px 0 40px rgba(15,23,42,.18);overflow:auto}.drawer.show{display:block}.drawer-head{padding:17px;border-bottom:1px solid var(--border);display:flex;align-items:center;font-weight:700;position:sticky;top:0;background:#fff;z-index:1}.drawer-body{padding:17px}.drawer-mask{display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:1400}.drawer-mask.show{display:block}
 @media(max-width:1050px){.room-grid{grid-template-columns:repeat(3,1fr)}.metric-grid{grid-template-columns:repeat(2,1fr)}.kanban{grid-template-columns:repeat(2,1fr)}}
@@ -448,8 +449,7 @@ body{-webkit-tap-highlight-color:transparent}
       <div class="nav-item" data-action="nav" data-section="companies">🏢 企业客户</div>
       <div class="nav-item" data-action="nav" data-section="contracts">📄 协议合同</div>
       <div class="nav-group">服务协作</div>
-      <div class="nav-item" data-action="nav" data-section="service">🛎️ 客房服务</div>
-      <div class="nav-item" data-action="nav" data-section="tasks">✅ 任务与异常</div>
+      <div class="nav-item" data-action="nav" data-section="service">🛎️ 服务与任务</div>
       <div class="nav-group">分析与配置</div>
       <div class="nav-item" data-action="nav" data-section="analytics">📈 数据洞察</div>
       <div class="nav-item" data-action="nav" data-section="settings">⚙️ 系统设置</div>
@@ -530,20 +530,12 @@ body{-webkit-tap-highlight-color:transparent}
         </div></div>
       </section>
 
-      <!-- PMS增强：客房服务 -->
+      <!-- PMS增强：统一服务与任务中心 -->
       <section id="sec-service" class="sec d-none">
-        <div class="page-title"><div><h3>客房服务</h3><p>按住客与具体房号记录送物、叫醒、报修、客诉及处理结果</p></div><button class="btn btn-primary" data-action="service-create">＋ 新建服务请求</button></div>
+        <div class="page-title"><div><h3>服务与任务</h3><p>统一处理住客诉求、内部任务和运营异常，避免重复登记与多处维护</p></div><div style="display:flex;gap:8px"><button class="btn btn-outline" data-action="task-create">＋ 内部任务</button><button class="btn btn-primary" data-action="service-create">＋ 登记住客诉求</button></div></div>
+        <div class="service-role-note"><span style="font-size:22px">🛎️</span><b>统一工单中心</b><span>住客诉求登记后自动生成一张内部工单；接单、执行、确认与闭环全部在同一看板完成，不再维护两份列表。</span></div>
         <div class="metric-grid" id="serviceMetrics"></div>
-        <div class="card"><div class="card-head">服务请求中心 <span class="ms-auto small text-muted" id="serviceCount"></span></div><div class="card-body">
-          <div class="filter-row"><select id="serviceStatus" class="form-control" data-change="service-filter"><option value="">全部状态</option><option>待受理</option><option>处理中</option><option>待回访</option><option>已完成</option></select><select id="serviceType" class="form-control" data-change="service-filter"><option value="">全部类型</option><option>客房送物</option><option>叫醒服务</option><option>客诉处理</option><option>设施报修</option><option>行李服务</option></select><input id="serviceSearch" class="form-control" placeholder="搜索住客／房号／服务内容"></div>
-          <div style="overflow:auto"><table><thead><tr><th>服务单号</th><th>住客</th><th>房号</th><th>服务类型</th><th>需求内容</th><th>优先级</th><th>负责人</th><th>要求完成</th><th>状态</th><th>操作</th></tr></thead><tbody id="serviceTbody"></tbody></table></div>
-        </div></div>
-      </section>
-
-      <!-- PMS增强：任务与异常 -->
-      <section id="sec-tasks" class="sec d-none">
-        <div class="page-title"><div><h3>任务与异常</h3><p>联动前台、客房部与工程部，跟踪房间周转</p></div><button class="btn btn-primary" data-action="task-create">＋ 创建任务</button></div>
-        <div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn btn-primary btn-sm" data-action="task-tab" data-tab="kanban">任务看板</button><button class="btn btn-outline btn-sm" data-action="task-tab" data-tab="requests">入住与退房申请 <span class="badge-status st-pending">3</span></button></div>
+        <div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn btn-primary btn-sm" data-action="task-tab" data-tab="kanban">全部工单</button><button class="btn btn-outline btn-sm" data-action="task-tab" data-tab="requests">入住与退房异常 <span id="requestBadge" class="badge-status st-pending">3</span></button></div>
         <div id="taskKanban" class="kanban"></div>
         <div id="requestList" class="d-none"></div>
       </section>
@@ -2175,6 +2167,25 @@ function buildTodayTodos(){
       cta:'办理入住', ctaSec:'orders'
     });
   }
+  var openServices=(state.services||[]).filter(function(s){return s.status!=='已完成';});
+  if(openServices.length){
+    var urgentServices=openServices.filter(function(s){return s.priority==='紧急';}).length;
+    p2.push({
+      tier:'p2', icon:'🛎️',
+      title:openServices.length+'项客房服务待闭环',
+      desc:(urgentServices?urgentServices+'项紧急 · ':'')+'处理进度将同步任务、房态与通知',
+      cta:'处理服务', ctaSec:'service'
+    });
+  }
+  var openTasks=(state.tasks||[]).filter(function(t){return t.status!=='已完成';});
+  if(openTasks.length){
+    p2.push({
+      tier:'p2', icon:'✅',
+      title:openTasks.length+'项协作任务未完成',
+      desc:'待接单 '+openTasks.filter(function(t){return t.status==='待接单';}).length+' · 处理中 '+openTasks.filter(function(t){return t.status==='处理中';}).length+' · 待确认 '+openTasks.filter(function(t){return t.status==='待确认';}).length,
+      cta:'查看工单', ctaSec:'service'
+    });
+  }
   // P3：经营提醒 — 协议即将到期 / 库存偏低 / 对账单
   var expiring=state.contracts.filter(function(c){return c.status==='即将到期';});
   if(expiring.length){
@@ -2854,12 +2865,19 @@ window.__app={doLogin:doLogin, skipLogin:skipLogin, logout:logout, goto:goto, co
     {id:'T2026091804',room:'503',type:'房间检查',desc:'新住客18:00到店前完成复核',owner:'客房部 · 陈师傅',priority:'低',status:'已完成',due:'16:30'}
   ];
   state.services=[
-    {id:'CS20260918001',guest:'李晴',room:'801',type:'客房送物',desc:'增加两个乳胶枕和一瓶饮用水',priority:'普通',owner:'客房部 · 刘阿姨',due:'10:30',status:'处理中',created:'10:05'},
-    {id:'CS20260918002',guest:'赵可',room:'602',type:'叫醒服务',desc:'明早06:30电话叫醒',priority:'普通',owner:'前台 · 小张',due:'明日06:30',status:'待受理',created:'10:12'},
-    {id:'CS20260918003',guest:'孙航',room:'702',type:'设施报修',desc:'空调制冷效果较弱，请上门检查',priority:'紧急',owner:'工程部 · 赵工',due:'20分钟内',status:'处理中',created:'10:18'},
-    {id:'CS20260917009',guest:'顾琳',room:'804',type:'客诉处理',desc:'夜间走廊噪声反馈，已致歉并赠送早餐',priority:'紧急',owner:'大堂经理 · 周经理',due:'已完成',status:'待回访',created:'昨晚23:10'},
-    {id:'CS20260917006',guest:'林嘉树',room:'503',type:'行李服务',desc:'行李已送至房间并由住客确认',priority:'低',owner:'礼宾部 · 陈伟',due:'已完成',status:'已完成',created:'昨天18:20'}
+    {id:'CS20260918001',taskId:'T2026091805',guest:'李晴',room:'801',type:'客房送物',desc:'增加两个乳胶枕和一瓶饮用水',priority:'普通',owner:'客房部 · 刘阿姨',due:'10:30',status:'处理中',created:'10:05'},
+    {id:'CS20260918002',taskId:'T2026091806',guest:'赵可',room:'602',type:'叫醒服务',desc:'明早06:30电话叫醒',priority:'普通',owner:'前台 · 小张',due:'明日06:30',status:'待受理',created:'10:12'},
+    {id:'CS20260918003',taskId:'T2026091807',guest:'孙航',room:'702',type:'设施报修',desc:'空调制冷效果较弱，请上门检查',priority:'紧急',owner:'工程部 · 赵工',due:'20分钟内',status:'处理中',created:'10:18'},
+    {id:'CS20260917009',taskId:'T2026091808',guest:'顾琳',room:'804',type:'客诉处理',desc:'夜间走廊噪声反馈，已致歉并赠送早餐',priority:'紧急',owner:'大堂经理 · 周经理',due:'已完成',status:'待回访',created:'昨晚23:10'},
+    {id:'CS20260917006',taskId:'T2026091809',guest:'林嘉树',room:'503',type:'行李服务',desc:'行李已送至房间并由住客确认',priority:'低',owner:'礼宾部 · 陈伟',due:'已完成',status:'已完成',created:'昨天18:20',closedAt:'昨天18:35'}
   ];
+  state.tasks.push(
+    {id:'T2026091805',serviceId:'CS20260918001',room:'801',type:'客房送物',desc:'增加两个乳胶枕和一瓶饮用水',owner:'客房部 · 刘阿姨',priority:'中',status:'处理中',due:'10:30'},
+    {id:'T2026091806',serviceId:'CS20260918002',room:'602',type:'叫醒服务',desc:'明早06:30电话叫醒',owner:'前台 · 小张',priority:'中',status:'待接单',due:'明日06:30'},
+    {id:'T2026091807',serviceId:'CS20260918003',room:'702',type:'设施报修',desc:'空调制冷效果较弱，请上门检查',owner:'工程部 · 赵工',priority:'高',status:'处理中',due:'20分钟内'},
+    {id:'T2026091808',serviceId:'CS20260917009',room:'804',type:'客诉处理',desc:'夜间走廊噪声反馈，已致歉并赠送早餐',owner:'大堂经理 · 周经理',priority:'高',status:'已完成',due:'已完成'},
+    {id:'T2026091809',serviceId:'CS20260917006',room:'503',type:'行李服务',desc:'行李已送至房间并由住客确认',owner:'礼宾部 · 陈伟',priority:'低',status:'已完成',due:'已完成'}
+  );
   state.requests=[
     {id:'R01',kind:'延迟退房',guest:'李晴',member:'金卡会员',room:'801',from:'12:00',to:'14:00',conflict:'下一位住客13:00到店；清扫需45分钟',danger:true,status:'待处理',suggest:'建议拒绝，或将下一位住客调整至802'},
     {id:'R02',kind:'提前入住',guest:'王哲',member:'钻石会员',room:'701',from:'14:00',to:'12:00',conflict:'701待清扫；703已清扫可用',danger:false,status:'待处理',suggest:'建议改分703并批准提前入住'},
@@ -2885,18 +2903,33 @@ window.__app={doLogin:doLogin, skipLogin:skipLogin, logout:logout, goto:goto, co
   }
   function renderTasks(){
     var wrap=$('#taskKanban');if(!wrap)return;var sts=['待接单','处理中','待确认','已完成'];
-    wrap.innerHTML=sts.map(function(st){var a=state.tasks.filter(function(t){return t.status===st;});return '<div class="kanban-col"><div class="kanban-head"><span>'+st+'</span><span class="badge-status st-confirmed">'+a.length+'</span></div>'+a.map(function(t){return '<div class="task-card"><div class="fw-semibold">'+t.room+' · '+t.type+'</div><div class="small text-muted mt-1">'+t.desc+'</div><div class="small mt-2 '+(t.priority==='高'?'priority-high':t.priority==='中'?'priority-medium':'')+'">'+t.priority+'优先级 · '+t.due+'前</div><div class="small text-muted">'+t.owner+'</div>'+(st!=='已完成'?'<button class="btn btn-outline btn-sm mt-2" data-action="task-advance" data-task="'+t.id+'">推进状态</button>':'')+'</div>';}).join('')+'</div>';}).join('');
+    wrap.innerHTML=sts.map(function(st){var a=state.tasks.filter(function(t){return t.status===st;});return '<div class="kanban-col"><div class="kanban-head"><span>'+st+'</span><span class="badge-status st-confirmed">'+a.length+'</span></div>'+a.map(function(t){
+      var labels={待接单:'接单处理',处理中:'提交结果',待确认:'确认闭环'},sv=t.serviceId&&state.services.find(function(s){return s.id===t.serviceId;});
+      return '<div class="task-card"><div style="display:flex;align-items:center;gap:6px"><span class="source-tag">'+(sv?'住客诉求':'内部任务')+'</span><span class="small text-muted">'+t.id+'</span></div><div class="fw-semibold mt-2">'+t.room+' · '+t.type+'</div>'+
+        (sv?'<div class="small text-primary mt-1">'+sv.guest+'：'+sv.desc+'</div>':'<div class="small text-muted mt-1">'+t.desc+'</div>')+
+        '<div class="small mt-2 '+(t.priority==='高'?'priority-high':t.priority==='中'?'priority-medium':'')+'">'+t.priority+'优先级 · 截止 '+t.due+'</div><div class="small text-muted">执行：'+t.owner+'</div>'+
+        (sv?'<div class="small text-muted">服务单：'+sv.id+(sv.feedback?' · '+sv.feedback:'')+'</div>':'')+
+        (st!=='已完成'?'<button class="btn btn-outline btn-sm mt-2" data-action="task-advance" data-task="'+t.id+'">'+labels[st]+'</button>':'<div class="small" style="color:#047857;margin-top:8px">✓ 已闭环'+(t.closedAt?' · '+t.closedAt:'')+'</div>')+'</div>';
+    }).join('')+'</div>';}).join('');
     $('#requestList').innerHTML=state.requests.map(function(r){return '<div class="request-card '+(r.danger?'danger':'')+'"><div class="request-top"><b>'+r.kind+' · '+r.guest+'</b>'+levelBadge(r.member)+'<span class="ms-auto badge-status '+(r.status==='待处理'?'st-pending':'st-checkedin')+'">'+r.status+'</span></div><div class="small">房间 '+r.room+' · '+r.from+' → '+r.to+'</div><div class="small '+(r.danger?'priority-high':'text-muted')+' mt-1">'+(r.danger?'⚠ ':'')+r.conflict+'</div><div class="small text-primary mt-1">系统建议：'+r.suggest+'</div>'+(r.status==='待处理'?'<div class="request-actions"><button class="btn btn-success btn-sm" data-action="request-handle" data-result="已批准" data-request="'+r.id+'">批准</button><button class="btn btn-danger btn-sm" data-action="request-handle" data-result="已拒绝" data-request="'+r.id+'">拒绝</button><button class="btn btn-outline btn-sm" data-action="open-room" data-room="'+r.room+'">查看房间</button></div>':'')+'</div>';}).join('');
+    if($('#requestBadge'))$('#requestBadge').textContent=state.requests.filter(function(r){return r.status==='待处理';}).length;
   }
   function renderServices(){
-    if(!$('#serviceTbody'))return;var st=$('#serviceStatus').value,tp=$('#serviceType').value,q=($('#serviceSearch').value||'').trim();
-    var list=state.services.filter(function(s){return (!st||s.status===st)&&(!tp||s.type===tp)&&(!q||(s.guest+s.room+s.desc).indexOf(q)>=0);});
-    var pending=state.services.filter(function(s){return s.status==='待受理';}).length,doing=state.services.filter(function(s){return s.status==='处理中';}).length,urgent=state.services.filter(function(s){return s.priority==='紧急'&&s.status!=='已完成';}).length,done=state.services.filter(function(s){return s.status==='已完成';}).length;
-    $('#serviceMetrics').innerHTML='<div class="card metric"><div class="text-muted">待受理</div><div class="num" style="color:#b45309">'+pending+'</div><div class="trend">需尽快分配负责人</div></div><div class="card metric"><div class="text-muted">处理中</div><div class="num" style="color:#1d4ed8">'+doing+'</div><div class="trend">实时跟踪处理进度</div></div><div class="card metric"><div class="text-muted">紧急服务</div><div class="num" style="color:#b91c1c">'+urgent+'</div><div class="trend">客诉与设施故障优先</div></div><div class="card metric"><div class="text-muted">今日完成</div><div class="num" style="color:#047857">'+done+'</div><div class="trend">完成后进入回访闭环</div></div>';
-    $('#serviceCount').textContent='共 '+list.length+' 条';
-    var badge={待受理:'st-pending',处理中:'st-confirmed',待回访:'st-pending',已完成:'st-checkedin'};
-    $('#serviceTbody').innerHTML=list.map(function(s){return '<tr><td class="text-primary fw-semibold">'+s.id+'</td><td>'+s.guest+'</td><td><button class="btn btn-link" data-action="open-room" data-room="'+s.room+'">'+s.room+'</button></td><td>'+s.type+'</td><td style="max-width:250px">'+s.desc+'<div class="small text-muted">创建：'+s.created+'</div></td><td class="'+(s.priority==='紧急'?'priority-high':'')+'">'+s.priority+'</td><td>'+s.owner+'</td><td>'+s.due+'</td><td><span class="badge-status '+badge[s.status]+'">'+s.status+'</span></td><td>'+(s.status==='已完成'?'<span class="small text-muted">已闭环</span>':'<button class="btn btn-primary btn-sm" data-action="service-advance" data-service="'+s.id+'">'+(s.status==='待回访'?'完成回访':'推进处理')+'</button>')+'</td></tr>';}).join('')||'<tr><td colspan="10" class="empty-state">暂无符合条件的服务请求</td></tr>';
+    if(!$('#serviceMetrics'))return;
+    var pending=state.tasks.filter(function(t){return t.status==='待接单';}).length,doing=state.tasks.filter(function(t){return t.status==='处理中';}).length,confirming=state.tasks.filter(function(t){return t.status==='待确认';}).length,done=state.tasks.filter(function(t){return t.status==='已完成';}).length;
+    $('#serviceMetrics').innerHTML='<div class="card metric"><div class="text-muted">待接单</div><div class="num" style="color:#b45309">'+pending+'</div><div class="trend">住客诉求与内部任务统一进入</div></div><div class="card metric"><div class="text-muted">处理中</div><div class="num" style="color:#1d4ed8">'+doing+'</div><div class="trend">按负责人跟踪执行进度</div></div><div class="card metric"><div class="text-muted">待确认</div><div class="num" style="color:#7c3aed">'+confirming+'</div><div class="trend">核验结果后完成闭环</div></div><div class="card metric"><div class="text-muted">已闭环</div><div class="num" style="color:#047857">'+done+'</div><div class="trend">处理结果与反馈已归档</div></div>';
   }
+  function refreshLinkedViews(){
+    renderExt();renderDashboard();renderOrders();renderCalendar();renderNotifs();
+    if(!$('#sec-analytics').classList.contains('d-none')){renderInsights();renderAnalytics();}
+    if(!$('#sec-settings').classList.contains('d-none')){renderAudit();}
+  }
+  function syncRoomAfterWork(type,roomNo){
+    var room=state.physicalRooms.find(function(r){return r.no===roomNo;});if(!room)return;
+    if((type==='设施报修'||type==='设施维修')&&room.status==='maintenance'){room.status=room.guest?'occupied':'available';}
+    if((type==='优先清扫'||type==='退房与清扫调整')&&room.status==='cleaning'){room.status='available';room.next='';}
+  }
+  function pushClosedNotification(title,desc){state.notifications.unshift({id:'N'+Date.now()+Math.random().toString(36).slice(2,5),type:'sys',read:false,time:'刚刚',title:title,desc:desc});}
   function openRoom(no){var r=state.physicalRooms.find(function(x){return x.no===no;});if(!r)return;$('#drawerTitle').textContent='房间 '+r.no+' · '+r.type;$('#drawerBody').innerHTML='<div class="detail-grid"><div class="info-box"><div class="k">当前状态</div><div class="v"><i class="status-dot dot-'+r.status+'"></i>'+statusLabel(r.status)+'</div></div><div class="info-box"><div class="k">所在楼层</div><div class="v">'+r.floor+'楼</div></div><div class="info-box"><div class="k">当前住客</div><div class="v">'+(r.guest||'—')+'</div></div><div class="info-box"><div class="k">预计退房</div><div class="v">'+(r.checkout||'—')+'</div></div></div><h5>房间属性</h5><div class="room-tags">'+r.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</div><h5>下一笔安排</h5><div class="info-box">'+(r.next?'下一位住客预计 '+r.next+' 到店':'暂无后续预订，可立即分配')+'</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn btn-primary" data-action="room-task" data-room="'+r.no+'">创建任务</button>'+(r.status==='available'?'<button class="btn btn-outline" data-action="room-reserve" data-room="'+r.no+'">预留房间</button>':'')+'</div>';$('#drawerMask').classList.add('show');$('#roomDrawer').classList.add('show');}
   function closeDrawer(){$('#drawerMask').classList.remove('show');$('#roomDrawer').classList.remove('show');}
   function compatibleRooms(o){
@@ -2968,17 +3001,50 @@ window.__app={doLogin:doLogin, skipLogin:skipLogin, logout:logout, goto:goto, co
       hideModal('modal-guest');renderGuests();toast('住客档案已创建 · '+name);appendAudit(null,'订单管理',name,'创建住客档案','—',level);return;
     }
     if(action==='task-create'){showModal('modal-task');return;}
-    if(action==='task-save'){var no=$('#taskRoom').value||'未分房';state.tasks.unshift({id:'T'+Date.now(),room:no,type:$('#taskType').value,desc:$('#taskDesc').value||'待补充任务说明',owner:$('#taskOwner').value,priority:$('#taskPriority').value,status:'待接单',due:'今日'});hideModal('modal-task');renderTasks();toast('任务创建成功 · 已通知'+$('#taskOwner').value);return;}
-    if(action==='task-advance'){var t=state.tasks.find(function(x){return x.id===el.getAttribute('data-task');}),seq=['待接单','处理中','待确认','已完成'];t.status=seq[Math.min(seq.indexOf(t.status)+1,3)];renderTasks();toast('任务状态已更新为「'+t.status+'」');return;}
+    if(action==='task-save'){var no=$('#taskRoom').value||'未分房';state.tasks.unshift({id:'T'+Date.now(),room:no,type:$('#taskType').value,desc:$('#taskDesc').value||'待补充任务说明',owner:$('#taskOwner').value,priority:$('#taskPriority').value,status:'待接单',due:'今日'});hideModal('modal-task');refreshLinkedViews();toast('任务创建成功 · 已通知'+$('#taskOwner').value);return;}
+    if(action==='task-advance'){
+      var t=state.tasks.find(function(x){return x.id===el.getAttribute('data-task');});if(!t)return;
+      var seq=['待接单','处理中','待确认','已完成'],before=t.status;t.status=seq[Math.min(seq.indexOf(t.status)+1,3)];
+      var linkedService=t.serviceId&&state.services.find(function(s){return s.id===t.serviceId;});
+      if(linkedService){
+        if(t.status==='处理中'&&linkedService.status==='待受理')linkedService.status='处理中';
+        if(t.status==='待确认'&&linkedService.status!=='已完成'){linkedService.status='待回访';linkedService.result=t.owner+'已提交执行结果，等待前台回访住客确认。';}
+        if(t.status==='已完成'){
+          syncRoomAfterWork(t.type,t.room);
+          linkedService.status='已完成';linkedService.closedAt=nowStr();linkedService.feedback='住客反馈：满意';linkedService.result='执行结果已确认，服务与任务已在同一工单中闭环。';
+        }
+      }
+      if(t.status==='已完成'){t.closedAt=nowStr();pushClosedNotification('任务已完成：'+t.room+'房 '+t.type,'关联房态与服务进度已同步；'+(linkedService?'服务单进入'+linkedService.status:'该任务已闭环'));}
+      appendAudit(null,'订单管理',t.id,'协作任务状态更新',before,t.status+(linkedService?' · '+linkedService.id+'同步':''));
+      refreshLinkedViews();toast('任务 '+t.id+' 已更新为「'+t.status+'」'+(linkedService?' · 服务单已同步':''));return;
+    }
     if(action==='service-create'){openService();return;}
     if(action==='service-save'){
       var roomNo=$('#serviceRoom').value,guestName=$('#serviceGuest').value,desc=$('#newServiceDesc').value.trim();if(!roomNo||!desc){toast('请选择房间并填写服务内容',true);return;}
       var type=$('#newServiceType').value,priority=$('#newServicePriority').value,owner=type==='设施报修'?'工程部 · 赵工':(type==='客诉处理'?'大堂经理 · 周经理':'客房部 · 刘阿姨');
-      state.services.unshift({id:'CS'+Date.now(),guest:guestName,room:roomNo,type:type,desc:desc,priority:priority,owner:owner,due:$('#newServiceDue').value||'尽快',status:'待受理',created:nowStr()});
-      state.tasks.unshift({id:'T'+Date.now(),room:roomNo,type:type,desc:desc,owner:owner,priority:priority==='紧急'?'高':'中',status:'待接单',due:$('#newServiceDue').value||'尽快'});
-      hideModal('modal-service');renderServices();renderTasks();toast('服务单已创建 · '+roomNo+'房 '+type);appendAudit(null,'订单管理',roomNo,'创建客户服务',guestName,type);return;
+      var linkStamp=Date.now(),serviceId='CS'+linkStamp,taskId='T'+linkStamp;
+      state.services.unshift({id:serviceId,taskId:taskId,guest:guestName,room:roomNo,type:type,desc:desc,priority:priority,owner:owner,due:$('#newServiceDue').value||'尽快',status:'待受理',created:nowStr(),channel:'前台登记'});
+      state.tasks.unshift({id:taskId,serviceId:serviceId,room:roomNo,type:type,desc:desc,owner:owner,priority:priority==='紧急'?'高':'中',status:'待接单',due:$('#newServiceDue').value||'尽快'});
+      hideModal('modal-service');refreshLinkedViews();toast('服务单已创建 · 已同步生成任务 '+taskId);appendAudit(null,'订单管理',serviceId,'创建客户服务与协作任务',guestName,roomNo+'房 · '+type);return;
     }
-    if(action==='service-advance'){var sv=state.services.find(function(x){return x.id===el.getAttribute('data-service');}),flow=['待受理','处理中','待回访','已完成'];sv.status=flow[Math.min(flow.indexOf(sv.status)+1,3)];renderServices();toast('服务单 '+sv.id+' 已更新为「'+sv.status+'」');return;}
+    if(action==='service-advance'){
+      var sv=state.services.find(function(x){return x.id===el.getAttribute('data-service');});if(!sv)return;
+      var flow=['待受理','处理中','待回访','已完成'],beforeStatus=sv.status;sv.status=flow[Math.min(flow.indexOf(sv.status)+1,3)];
+      var task=sv.taskId&&state.tasks.find(function(x){return x.id===sv.taskId;});
+      if(task){
+        if(sv.status==='处理中'&&task.status==='待接单')task.status='处理中';
+        if(sv.status==='待回访'&&task.status!=='已完成'){task.status='已完成';task.closedAt=nowStr();sv.result=task.owner+'已提交处理结果，等待住客确认。';}
+        if(sv.status==='已完成'){task.status='已完成';task.closedAt=task.closedAt||nowStr();}
+      }
+      if(sv.status==='处理中')sv.result='已受理并派发至 '+sv.owner+'，服务正在执行。';
+      if(sv.status==='待回访')syncRoomAfterWork(sv.type,sv.room);
+      if(sv.status==='已完成'){
+        sv.closedAt=nowStr();sv.feedback='住客反馈：满意';sv.result='服务结果已由住客确认，相关记录已归档。';syncRoomAfterWork(sv.type,sv.room);
+        pushClosedNotification('服务已闭环：'+sv.room+'房 '+sv.type,sv.guest+'的需求已处理并完成回访；关联任务、房态和工作台数据已同步');
+      }
+      appendAudit(null,'订单管理',sv.id,'客房服务状态更新',beforeStatus,sv.status+(task?' · '+task.id+'同步':''));
+      refreshLinkedViews();toast('服务单 '+sv.id+' 已更新为「'+sv.status+'」'+(task?' · 关联任务已同步':''));return;
+    }
     if(action==='task-tab'){var tab=el.getAttribute('data-tab');$('#taskKanban').classList.toggle('d-none',tab!=='kanban');$('#requestList').classList.toggle('d-none',tab!=='requests');return;}
     if(action==='request-handle'){
       var rq=state.requests.find(function(x){return x.id===el.getAttribute('data-request');});var result=el.getAttribute('data-result');rq.status=result;
